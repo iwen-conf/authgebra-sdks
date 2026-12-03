@@ -353,9 +353,12 @@ class Gen:
             if inner:
                 lines += [f"for item in {expression}.values() {{"] + ["    " + line for line in inner] + ["}"]
         if "pattern" in prop:
-            if prop["pattern"] != "^[a-z][a-z0-9_.-]{0,63}$":
+            if prop["pattern"] == "^[a-z][a-z0-9_.-]{0,63}$":
+                lines.append(f'if !crate::serde_helpers::code_is_valid({expression}) {{ return Err({json.dumps(hint + ": pattern")}.to_owned()); }}')
+            elif prop["pattern"] == "^c2:[0-9a-f]{64}$":
+                lines.append(f'if !crate::serde_helpers::c2_root_is_valid({expression}) {{ return Err({json.dumps(hint + ": pattern")}.to_owned()); }}')
+            else:
                 raise ValueError("unsupported validation pattern at " + self.pointers[id(prop)])
-            lines.append(f'if !crate::serde_helpers::code_is_valid({expression}) {{ return Err({json.dumps(hint + ": pattern")}.to_owned()); }}')
         if prop.get("uniqueItems"):
             if prop.get("items", {}).get("type") not in ("string", "integer", "number", "boolean"):
                 raise ValueError("unsupported uniqueItems element at " + self.pointers[id(prop)])
@@ -426,6 +429,10 @@ class Gen:
             used.add(name)
             if name != key:
                 attrs.insert(0, f"rename = {json.dumps(key)}")
+            if prop.get("pattern") == "^c2:[0-9a-f]{64}$" and t == "String" and not any(
+                item.startswith("deserialize_with") for item in attrs
+            ):
+                attrs.append('deserialize_with = "crate::serde_helpers::deserialize_c2_root"')
             o.append(doc(prop.get("description"), "    "))
             o.append(f"    /// Source: {self.pointers[id(prop)]}\n")
             if attrs:

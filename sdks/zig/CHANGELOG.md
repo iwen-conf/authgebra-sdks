@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 (unreleased)
+
+- Authorization snapshot checksums are C2 roots (`c2:` + 64 lowercase hex). Bare 64-hex, `v2:`, empty, uppercase, and truncated values are protocol errors. Do not treat this as a drop-in replacement for 0.1.0.
+
 ## 0.1.0 (unreleased)
 
 - 2026-11-06: Generate named management request/response models, enums and unions while preserving Outcome arena ownership. Keep RawAdminClient as an explicit compatibility path; add machine constraints, pagination shape validation and byte-exact generation checks.

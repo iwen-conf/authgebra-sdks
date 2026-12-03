@@ -60,6 +60,9 @@ func (g *gen) example(s obj, depth int) any {
 		if str(s, "format") == "uuid" {
 			return "00000000-0000-4000-8000-000000000001"
 		}
+		if str(s, "pattern") == `^c2:[0-9a-f]{64}$` {
+			return "c2:" + strings.Repeat("a", 64)
+		}
 		value := "example"
 		if minimum, ok := s["minLength"]; ok {
 			count, err := strconv.Atoi(fmt.Sprint(minimum))

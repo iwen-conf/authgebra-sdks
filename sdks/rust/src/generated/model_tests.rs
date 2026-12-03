@@ -281,6 +281,10 @@ fn every_component_model_roundtrips() {
     roundtrip::<models::ExplainResponse>(&document, "/components/schemas/ExplainResponse");
     roundtrip::<models::ExplainTraceOptions>(&document, "/components/schemas/ExplainTraceOptions");
     roundtrip::<models::FactSpecDto>(&document, "/components/schemas/FactSpecDto");
+    roundtrip::<models::FederatedLoginRequest>(
+        &document,
+        "/components/schemas/FederatedLoginRequest",
+    );
     roundtrip::<models::IdentitySnapshotSummaryDto>(
         &document,
         "/components/schemas/IdentitySnapshotSummaryDto",

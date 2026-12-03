@@ -4069,6 +4069,50 @@
               "null"
             ]
           },
+          "go_field": "DeviceLabel",
+          "go_type": "string",
+          "json_name": "device_label",
+          "nullable": true,
+          "required": false,
+          "schema_pointer": "#/components/schemas/FederatedLoginRequest/properties/device_label"
+        },
+        {
+          "constraints": {
+            "type": "string"
+          },
+          "go_field": "Method",
+          "go_type": "string",
+          "json_name": "method",
+          "nullable": false,
+          "required": true,
+          "schema_pointer": "#/components/schemas/FederatedLoginRequest/properties/method"
+        },
+        {
+          "constraints": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "go_field": "SubjectID",
+          "go_type": "string",
+          "json_name": "subject_id",
+          "nullable": false,
+          "required": true,
+          "schema_pointer": "#/components/schemas/FederatedLoginRequest/properties/subject_id"
+        }
+      ],
+      "file": "models_gen.go",
+      "go_type": "FederatedLoginRequest",
+      "schema_pointer": "#/components/schemas/FederatedLoginRequest"
+    },
+    {
+      "fields": [
+        {
+          "constraints": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "go_field": "GeneratedAtRFC3339",
           "go_type": "string",
           "json_name": "generated_at_rfc3339",
@@ -4153,6 +4197,7 @@
       "fields": [
         {
           "constraints": {
+            "pattern": "^c2:[0-9a-f]{64}$",
             "type": "string"
           },
           "go_field": "Checksum",
@@ -7672,6 +7717,7 @@
         },
         {
           "constraints": {
+            "pattern": "^c2:[0-9a-f]{64}$",
             "type": "string"
           },
           "go_field": "Checksum",

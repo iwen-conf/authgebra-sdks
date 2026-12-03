@@ -441,3 +441,68 @@ def test_admin_reads_without_meta_expose_none_not_zero(server: FakeServer) -> No
     with client(server) as c:
         result = c.admin.users.list_users()
     assert result.meta is None and result.page is not None and result.page.has_more is False
+
+
+C2_HEX64 = "a" * 64
+C2_CANONICAL = "c2:" + C2_HEX64
+C2_POLICY_ID = "00000000-0000-4000-8000-000000000001"
+
+
+def impact_preview_data(checksum: str) -> dict[str, Any]:
+    return {
+        "acknowledgement": {
+            "binding": {
+                "baseline_generation": 0,
+                "content_digest": "example",
+                "evaluated": 0,
+                "mode": "example",
+                "policy_id": C2_POLICY_ID,
+                "risk_fingerprint": "example",
+                "version_id": C2_POLICY_ID,
+            },
+            "expires_at": "example",
+            "issued_at": "example",
+        },
+        "affected_resources": 0,
+        "affected_subjects": 0,
+        "baseline": {"checksum": checksum, "generation": 0, "revision": 0},
+        "candidate": {
+            "code": "example",
+            "content_digest": "example",
+            "draft_version": 0,
+            "effect": "example",
+            "policy_id": C2_POLICY_ID,
+            "version_id": C2_POLICY_ID,
+        },
+        "differences": {
+            "allow_to_deny": 0,
+            "deny_to_allow": 0,
+            "unchanged_allow": 0,
+            "unchanged_deny": 0,
+        },
+        "evaluated_at": "example",
+        "mode": {"kind": "example", "sample_size": 0, "stride": 0, "universe": 0},
+        "query_shape": "example",
+        "risk": {"fingerprint": "example", "high_risk": False, "reasons": []},
+        "samples": [],
+        "samples_truncated": False,
+        "touches_sensitive_permission": False,
+    }
+
+
+@pytest.mark.parametrize(
+    "checksum",
+    ["", C2_HEX64, f"v2:{C2_HEX64}", f"c2:{C2_HEX64.upper()}", f"c2:{C2_HEX64[:63]}"],
+)
+def test_impact_preview_http_rejects_non_c2_checksum(server: FakeServer, checksum: str) -> None:
+    server.script = [ok(impact_preview_data(checksum), meta={"authz_revision": 0, "snapshot_generation": 0})]
+    with client(server) as c, pytest.raises(ProtocolError) as info:
+        c.admin.policies.impact_preview(C2_POLICY_ID)
+    assert info.value.error == "malformed_success_body"
+
+
+def test_impact_preview_http_accepts_canonical_c2_checksum(server: FakeServer) -> None:
+    server.script = [ok(impact_preview_data(C2_CANONICAL), meta={"authz_revision": 0, "snapshot_generation": 0})]
+    with client(server) as c:
+        result = c.admin.policies.impact_preview(C2_POLICY_ID)
+    assert result.data.baseline.checksum == C2_CANONICAL

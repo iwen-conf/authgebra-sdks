@@ -16,7 +16,7 @@ var (
 )
 
 // OpenAPISHA256 is the digest of the OpenAPI export this code was generated from.
-const OpenAPISHA256 = "907bd9616dba9993c479cf551bc1e69ac046776b72dd58f5af1138be10c34c25"
+const OpenAPISHA256 = "069a98555159235009c2c99b864ad265522599df82296d7b07c656ca439a5b28"
 
 // AttributesAPI groups the "attributes" operations.
 type AttributesAPI struct{ c *Client }
@@ -138,6 +138,7 @@ var OperationMethods = map[string]string{
 	"effective_permissions":         "Users.EffectivePermissions",
 	"enable_user":                   "Users.EnableUser",
 	"explain":                       "Authz.Explain",
+	"federated_login":               "Auth.FederatedLogin",
 	"get_attribute":                 "Attributes.GetAttribute",
 	"get_permission":                "Permissions.GetPermission",
 	"get_policy":                    "Policies.GetPolicy",
@@ -838,6 +839,18 @@ func (g *AuthzAPI) Explain(ctx context.Context, body ExplainRequest, opts ...Cal
 	a := callArgs{query: url.Values{}, header: http.Header{}}
 	a.body = body
 	return call[ExplainResponse](ctx, g.c, opExplain, a, opts)
+}
+
+var opFederatedLogin = opSpec{ID: "federated_login", Method: "POST", Path: "/api/v1/auth/federated/login", Mutating: true, Env: envData}
+
+// POST /api/v1/auth/federated/login (operationId federated_login).
+// FederatedLoginResult preserves the concrete payload and the existing Result API.
+type FederatedLoginResult = Result[LoginResponse]
+
+func (g *AuthAPI) FederatedLogin(ctx context.Context, body FederatedLoginRequest, opts ...CallOption) (*FederatedLoginResult, error) {
+	a := callArgs{query: url.Values{}, header: http.Header{}}
+	a.body = body
+	return call[LoginResponse](ctx, g.c, opFederatedLogin, a, opts)
 }
 
 var opGetAttribute = opSpec{ID: "get_attribute", Method: "GET", Path: "/api/v1/attributes/{id}", Mutating: false, Env: envData}

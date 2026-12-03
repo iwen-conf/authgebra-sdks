@@ -59,6 +59,9 @@ fn sample(document: &Value, schema: &Value) -> Value {
         Some("string") if schema["format"] == "uuid" => {
             json!("11111111-1111-4111-8111-111111111111")
         }
+        Some("string") if schema["pattern"] == "^c2:[0-9a-f]{64}$" => {
+            json!(format!("c2:{}", "a".repeat(64)))
+        }
         Some("string") => json!("x".repeat(schema["minLength"].as_u64().unwrap_or(1) as usize)),
         Some("integer") => schema.get("minimum").cloned().unwrap_or(json!(1)),
         Some("number") => json!(1.5),

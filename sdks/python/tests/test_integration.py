@@ -14,6 +14,8 @@ import pytest
 from authgebra import ApiError, AsyncClient, CheckRequest, Client, Config
 
 BASE = os.environ.get("AUTHGEBRA_IT_BASE_URL")
+# 自签测试面：显式给 CA 路径（SDK 不接受关闭校验）。
+VERIFY = os.environ.get("AUTHGEBRA_IT_CA") or True
 pytestmark = pytest.mark.skipif(not BASE, reason="NOT_RUN: AUTHGEBRA_IT_BASE_URL unset")
 
 
@@ -31,7 +33,7 @@ async def scenario(asynchronous: bool) -> None:
     username, password = credentials()
     prefix = "it-py-" + uuid.uuid4().hex[:12]
     token = ""
-    config = Config(base_url=BASE or "", token_provider=lambda: token)
+    config = Config(base_url=BASE or "", token_provider=lambda: token, verify=VERIFY)
     client = AsyncClient(config) if asynchronous else Client(config)
 
     async def request(method: str, path: str, **kwargs: Any) -> Any:
@@ -75,12 +77,52 @@ async def scenario(asynchronous: bool) -> None:
         for ref in refs:
             await request("POST", "/api/v1/resources", json={**ref, "name": ref["external_id"],
                 "attributes": [{"attribute_id": attr.data["id"], "value": secret}]})
+        # 读己所写：写提交后必须等发布收敛（db_revision == snapshot_generation），
+        # 否则 List 按已发布代枚举，会合法地漏掉刚创建的资源。
+        deadline = time.monotonic() + 60
+        while True:
+            rev = await request("GET", "/api/v1/authz/revision")
+            if rev.data["db_revision"] == rev.data["snapshot_generation"]:
+                break
+            assert time.monotonic() < deadline, "publication did not converge within 60s"
+            await asyncio.sleep(0.2)
+        # FLOW-SDK-02a: 资源级授权三件套（权限 → 角色 → 主体；策略 → 发布 → 绑定）。
+        # 生产语义：List 只枚举「主体经角色持有该权限 + 资源级策略允许」的资源，
+        # 新建资源类型不会自动获得策略 —— 真实接入方必须显式建立（试点合同 §3）。
+        perm = prefix + ":read"
+        permission_row = await request("POST", "/api/v1/permissions", json={
+            "resource_type": prefix, "action": "read", "name": perm})
+        role = await request("POST", "/api/v1/roles", json={"code": prefix + ".r", "name": prefix})
+        await request("PUT", f"/api/v1/roles/{role.data['id']}/permissions",
+                      json={"permission_ids": [permission_row.data["id"]]}, if_match=role.etag)
+        account = await request("POST", "/api/v1/users", idempotency_key=uuid.uuid4().hex, json={
+            "username": "sdk" + uuid.uuid4().hex[:8], "display_name": "sdk account",
+            "initial_password": password, "role_ids": [role.data["id"]]})
+        sdk_subject = account.data["id"]
+        policy = await request("POST", "/api/v1/policies", json={
+            "code": prefix + ".p", "name": prefix, "effect": "allow",
+            "expression": {"op": "const", "value": True}})
+        published = await request("POST", f"/api/v1/policies/{policy.data['policy']['id']}/publish",
+                                  if_match=policy.etag, idempotency_key=uuid.uuid4().hex, json={
+                                      "version_id": policy.data["draft"]["id"],
+                                      "reauth": {"password": password}})
+        await request("POST", "/api/v1/policy-bindings", idempotency_key=uuid.uuid4().hex, json={
+            "policy_id": policy.data["policy"]["id"], "version_id": published.data["version_id"],
+            "resource_type": prefix, "permission": perm, "priority": 10})
+        deadline = time.monotonic() + 60
+        while True:
+            rev = await request("GET", "/api/v1/authz/revision")
+            if rev.data["db_revision"] == rev.data["snapshot_generation"]:
+                break
+            assert time.monotonic() < deadline, "publication did not converge within 60s"
+            await asyncio.sleep(0.2)
+
         missing = {"resource_type_code": prefix, "external_id": "missing"}
         batch = await request("POST", "/api/v1/authz/batch-check", safe=True, json={
-            "subject_id": subject, "permission": "user:read", "resources": [refs[0], missing, refs[1], refs[0]]})
+            "subject_id": sdk_subject, "permission": perm, "resources": [refs[0], missing, refs[1], refs[0]]})
         assert [r["resource"]["external_id"] for r in batch.data["allowed"]] == ["b", "a"]
         assert [r["resource"]["external_id"] for r in batch.data["denied"]] == ["missing"]
-        body = {"subject_id": subject, "permission": "user:read", "resource_type": prefix, "limit": 1}
+        body = {"subject_id": sdk_subject, "permission": perm, "resource_type": prefix, "limit": 1}
         first = await request("POST", "/api/v1/authz/list-resources", safe=True, json=body)
         assert first.page and first.page.has_more and first.page.next_cursor and len(first.data) == 1
         second = await request("POST", "/api/v1/authz/list-resources", safe=True,
@@ -92,7 +134,7 @@ async def scenario(asynchronous: bool) -> None:
         await error("CURSOR_INVALID", 400, "POST", "/api/v1/authz/list-resources", safe=True,
                     json={**body, "cursor": bad})
         explain = await request("POST", "/api/v1/authz/explain", safe=True, json={
-            "subject_id": subject, "permission": "user:read", "resource": refs[0]})
+            "subject_id": sdk_subject, "permission": perm, "resource": refs[0]})
         assert explain.data["decision"] == "allow"
         assert secret not in json.dumps(explain.data)
         revision = await request("GET", "/api/v1/authz/revision")
@@ -144,7 +186,7 @@ async def committed_unpublished(asynchronous: bool) -> None:
     username, password = credentials()
     on, off = os.environ["AUTHGEBRA_IT_FAULT_ON_CMD"], os.environ["AUTHGEBRA_IT_FAULT_OFF_CMD"]
     token = ""
-    config = Config(base_url=BASE or "", token_provider=lambda: token)
+    config = Config(base_url=BASE or "", token_provider=lambda: token, verify=VERIFY)
     client = AsyncClient(config) if asynchronous else Client(config)
 
     async def request(method: str, path: str, **kwargs: Any) -> Any:
@@ -153,20 +195,35 @@ async def committed_unpublished(asynchronous: bool) -> None:
             return await client.request(method, path, **kwargs)
         return client.request(method, path, **kwargs)
 
+    async def rebuild_client() -> None:
+        """故障注入会**重启服务端**：连接池里的旧连接已失效，必须换一个新的客户端。
+
+        这不是 SDK 缺陷：真实进程重启后，客户端本就要按连接错误重试；
+        IT-11 用重启来制造「已提交未发布」，因此测试自身要换连接。
+        """
+        nonlocal client
+        if isinstance(client, AsyncClient):
+            await client.aclose()
+        else:
+            client.close()
+        client = AsyncClient(config) if asynchronous else Client(config)
+
     try:
         login = await request("POST", "/api/v1/auth/login", json={"identifier": username, "password": password})
         token = login.data["access_token"]
         prefix, key = "it-py-f-" + uuid.uuid4().hex[:12], uuid.uuid4().hex
         body = {"username": prefix, "display_name": prefix, "initial_password": password}
         try:
-            subprocess.run(on, shell=True, check=True, timeout=15)
+            subprocess.run(on, shell=True, check=True, timeout=30)
+            await rebuild_client()
             with pytest.raises(ApiError) as caught:
                 await request("POST", "/api/v1/users", json=body, idempotency_key=key)
             e = caught.value
             assert e.code == "AUTHZ_RELOAD_PENDING" and e.status == 503
             assert e.commit_state == "committed_unpublished" and e.retryable is False and e.attempts == 1
         finally:
-            subprocess.run(off, shell=True, check=True, timeout=15)
+            subprocess.run(off, shell=True, check=True, timeout=30)
+            await rebuild_client()
         deadline = time.monotonic() + 60
         while True:
             try:
@@ -199,7 +256,7 @@ def test_real_server_inflight(asynchronous: bool) -> None:
 async def inflight(asynchronous: bool) -> None:
     username, password = credentials()
     token = ""
-    config = Config(base_url=BASE or "", token_provider=lambda: token)
+    config = Config(base_url=BASE or "", token_provider=lambda: token, verify=VERIFY)
     client = AsyncClient(config) if asynchronous else Client(config)
 
     async def request(method: str, path: str, **kwargs: Any) -> Any:

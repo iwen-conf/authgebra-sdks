@@ -2415,6 +2415,31 @@
     {
       "fields": [
         {
+          "json_name": "device_label",
+          "name": "device_label",
+          "pointer": "#/components/schemas/FederatedLoginRequest/properties/device_label",
+          "type": "Option<Option<String>>"
+        },
+        {
+          "json_name": "method",
+          "name": "method",
+          "pointer": "#/components/schemas/FederatedLoginRequest/properties/method",
+          "type": "String"
+        },
+        {
+          "json_name": "subject_id",
+          "name": "subject_id",
+          "pointer": "#/components/schemas/FederatedLoginRequest/properties/subject_id",
+          "type": "String"
+        }
+      ],
+      "file": "sdks/rust/src/generated/models.rs",
+      "pointer": "#/components/schemas/FederatedLoginRequest",
+      "type": "FederatedLoginRequest"
+    },
+    {
+      "fields": [
+        {
           "json_name": "generated_at_rfc3339",
           "name": "generated_at_rfc3339",
           "pointer": "#/components/schemas/IdentitySnapshotSummaryDto/properties/generated_at_rfc3339",

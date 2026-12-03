@@ -52,7 +52,7 @@ class Models:
         for keyword in ('not', 'if', 'then', 'else', 'prefixItems', 'patternProperties', 'dependentSchemas', 'dependentRequired', 'unevaluatedProperties', 'unevaluatedItems', 'contains', 'minContains', 'maxContains', 'minProperties', 'maxProperties', 'multipleOf', 'const'):
             if keyword in schema:
                 raise ValueError('unsupported Zig schema keyword ' + keyword)
-        if 'pattern' in schema and schema['pattern'] != r'^[a-z][a-z0-9_.-]{0,63}$':
+        if 'pattern' in schema and schema['pattern'] not in (r'^[a-z][a-z0-9_.-]{0,63}$', r'^c2:[0-9a-f]{64}$'):
             raise ValueError('unsupported Zig pattern ' + schema['pattern'])
         if schema.get('uniqueItems') and schema.get('items') != {'type': 'string', 'format': 'uuid'}:
             raise ValueError('unsupported Zig uniqueItems element schema; UUID strings are supported')
@@ -133,7 +133,10 @@ class Models:
             if key in schema:
                 out.append('if (try std.unicode.utf8CountCodepoints(' + expr + ') ' + op + ' ' + str(schema[key]) + ') return error.InvalidValue;')
         if 'pattern' in schema:
-            out.append('if (!support.validIamCode(' + expr + ')) return error.InvalidValue;')
+            if schema['pattern'] == r'^c2:[0-9a-f]{64}$':
+                out.append('if (!support.validC2Root(' + expr + ')) return error.InvalidValue;')
+            else:
+                out.append('if (!support.validIamCode(' + expr + ')) return error.InvalidValue;')
         if schema.get('uniqueItems'):
             out.append('if (!support.uniqueUuids(' + expr + ')) return error.InvalidValue;')
         return out
@@ -249,7 +252,11 @@ class Models:
         if typ == 'array':
             return [self.example(schema['items']) for _ in range(schema.get('minItems', 0))]
         if typ == 'string':
-            return '00000000-0000-4000-8000-000000000001' if schema.get('format') == 'uuid' else 'x' * max(schema.get('minLength', 0), 1)
+            if schema.get('format') == 'uuid':
+                return '00000000-0000-4000-8000-000000000001'
+            if schema.get('pattern') == r'^c2:[0-9a-f]{64}$':
+                return 'c2:' + ('a' * 64)
+            return 'x' * max(schema.get('minLength', 0), 1)
         if typ in ('integer', 'number'):
             return schema.get('minimum', 0)
         if typ == 'boolean':

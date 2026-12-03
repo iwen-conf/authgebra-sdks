@@ -12,7 +12,7 @@ const trace = @import("trace.zig");
 const transport = @import("transport.zig");
 const model_support = @import("model_support.zig");
 
-pub const version = "0.1.0";
+pub const version = "0.2.0";
 
 /// Supplies the bearer token for each attempt (so it can be refreshed). The returned slice is
 /// allocated with `gpa`; the SDK zeroes and frees it after use.
@@ -379,6 +379,7 @@ fn classifyResponse(comptime T: type, out: *errors.Outcome(T), a: Allocator, raw
         const data_value = if (bare_response) parsed else obj.get("data") orelse return malformed(T, out, .malformed_success_body, status, ids);
         const data = std.json.parseFromValueLeaky(T, a, data_value, .{ .ignore_unknown_fields = true }) catch
             return malformed(T, out, .malformed_success_body, status, ids);
+        model_support.validate(data) catch return malformed(T, out, .malformed_success_body, status, ids);
         var meta: ?errors.Meta = null;
         if (obj.get("meta")) |m| switch (m) {
             .null => {},

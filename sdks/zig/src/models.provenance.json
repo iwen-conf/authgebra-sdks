@@ -4272,6 +4272,38 @@
     },
     {
       "constraints": {},
+      "field": "device_label",
+      "file": "sdks/zig/src/models.zig",
+      "model": "FederatedLoginRequest",
+      "nullable": true,
+      "pointer": "#/components/schemas/FederatedLoginRequest/properties/device_label",
+      "required": false,
+      "type": "Optional([]const u8)"
+    },
+    {
+      "constraints": {},
+      "field": "method",
+      "file": "sdks/zig/src/models.zig",
+      "model": "FederatedLoginRequest",
+      "nullable": false,
+      "pointer": "#/components/schemas/FederatedLoginRequest/properties/method",
+      "required": true,
+      "type": "[]const u8"
+    },
+    {
+      "constraints": {
+        "format": "uuid"
+      },
+      "field": "subject_id",
+      "file": "sdks/zig/src/models.zig",
+      "model": "FederatedLoginRequest",
+      "nullable": false,
+      "pointer": "#/components/schemas/FederatedLoginRequest/properties/subject_id",
+      "required": true,
+      "type": "[]const u8"
+    },
+    {
+      "constraints": {},
       "field": "generated_at_rfc3339",
       "file": "sdks/zig/src/models.zig",
       "model": "IdentitySnapshotSummaryDto",
@@ -4335,7 +4367,9 @@
       "type": "[]const u8"
     },
     {
-      "constraints": {},
+      "constraints": {
+        "pattern": "^c2:[0-9a-f]{64}$"
+      },
       "field": "checksum",
       "file": "sdks/zig/src/models.zig",
       "model": "ImpactBaselineDto",
@@ -7193,7 +7227,9 @@
       "type": "u64"
     },
     {
-      "constraints": {},
+      "constraints": {
+        "pattern": "^c2:[0-9a-f]{64}$"
+      },
       "field": "checksum",
       "file": "sdks/zig/src/models.zig",
       "model": "PublishPolicyResultDto",
@@ -9795,6 +9831,11 @@
       "file": "sdks/zig/src/models.zig",
       "pointer": "#/components/schemas/FactSpecDto/properties/subject_resource_attrs/additionalProperties",
       "type": "FactSpecDtoSubjectResourceAttrsValue"
+    },
+    {
+      "file": "sdks/zig/src/models.zig",
+      "pointer": "#/components/schemas/FederatedLoginRequest",
+      "type": "FederatedLoginRequest"
     },
     {
       "file": "sdks/zig/src/models.zig",

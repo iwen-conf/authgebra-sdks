@@ -1,12 +1,8 @@
 {
-  "version": "0.1.0",
-  "contract_sha256": "907bd9616dba9993c479cf551bc1e69ac046776b72dd58f5af1138be10c34c25",
-  "source_commit": "fedea17a51e538c2d2291d2b5414c9a504a18c50",
+  "version": "0.2.0",
+  "contract_sha256": "069a98555159235009c2c99b864ad265522599df82296d7b07c656ca439a5b28",
+  "source_commit": "4ee1f0758d979342954ba8eda375416d6beb5ed4",
   "files": [
-    {
-      "path": ".github/workflows/sdk.yml",
-      "sha256": "17d3f5c314ef7ffdcb87bcedd38c2e76bb0745fcaea5556a589620af31dbc5e9"
-    },
     {
       "path": ".gitignore",
       "sha256": "2f38107a910781967d39e0adbb0af2d5566c07bb0446ffa62a53184d05dd96d7"
@@ -17,7 +13,15 @@
     },
     {
       "path": "README.md",
-      "sha256": "7f113010c50463321d9c4a91a10cb48e1e20b63be40109870944debfd5ea102c"
+      "sha256": "12eb5baa71e38f5a8c180a942a9b40e727a77a1d98eccba4a9f4ea31b5174fd9"
+    },
+    {
+      "path": "SDK-SIGNING-KEY.asc",
+      "sha256": "9d4708deee0b54f775d2a4810909996cb5b4f1f7b2379f583b8e015fac24141e"
+    },
+    {
+      "path": ".github/workflows/sdk.yml",
+      "sha256": "17d3f5c314ef7ffdcb87bcedd38c2e76bb0745fcaea5556a589620af31dbc5e9"
     },
     {
       "path": "scripts/ci/sdk-type-coverage.py",
@@ -33,15 +37,19 @@
     },
     {
       "path": "sdks/DISTRIBUTION.md",
-      "sha256": "6f835a421a9e9433361c5bec67d8be8c85ef3c2b9c88e167a0c9680a7528df02"
+      "sha256": "90105bbb77e27b5565d982761511b9b91a294212f8b17d4903909d1fda2af545"
     },
     {
       "path": "sdks/README.md",
-      "sha256": "f8d027e66fa515e121875c4ce5a463e47bb0ff3d7aab7727f09fc9d9b053520a"
+      "sha256": "9b3f59181e6360e8b7a17df2c7626f3664c00ad2bcbf49f0c9119db688a5ea3b"
     },
     {
       "path": "sdks/STATUS.md",
-      "sha256": "a659ef7b575cdede01c5b6b4ceaf5fd2c35441f5dd8e6e5799de0cd54ee460c0"
+      "sha256": "08c1907d6f3bdbc62a82e308a6adeb53ceaabe6fec34bcc436caebbca2e94f4e"
+    },
+    {
+      "path": "sdks/mise.toml",
+      "sha256": "e3aa585037702bba5366cccccf936bfb7d9e041c16ddf28e6ace23209f15fedf"
     },
     {
       "path": "sdks/contracts/README.md",
@@ -49,15 +57,19 @@
     },
     {
       "path": "sdks/contracts/openapi.json",
-      "sha256": "907bd9616dba9993c479cf551bc1e69ac046776b72dd58f5af1138be10c34c25"
+      "sha256": "069a98555159235009c2c99b864ad265522599df82296d7b07c656ca439a5b28"
     },
     {
       "path": "sdks/contracts/openapi.sha256",
-      "sha256": "8937f20763ca7411491eefddd665ee581d3a282b1e530b6d0778fc91c9fd8c40"
+      "sha256": "d322a269b5d5d506901547f8f78ebf9761d0e968ad60a5057abcaed35c873628"
     },
     {
       "path": "sdks/contracts/type-coverage.json",
-      "sha256": "156ff395b3aac2ecd408adff428f2b9a6b1335fa87d61eac86e8f44c4bea9de0"
+      "sha256": "4fa60c954376bdff11c1a10ce1df9307cb9d3889d6e40db68f4169e474256ced"
+    },
+    {
+      "path": "sdks/fixtures/request-semantics.json",
+      "sha256": "5cc21db862c42ba847763822f6ba0609ded863f25289b8484d2c2619f51e1ede"
     },
     {
       "path": "sdks/fixtures/cases/01-deny-is-success.json",
@@ -160,12 +172,8 @@
       "sha256": "f174c14ac9c1545460059e3f67cfdfc35d3eff86acd3b8e33644ada394f69cf2"
     },
     {
-      "path": "sdks/fixtures/request-semantics.json",
-      "sha256": "5cc21db862c42ba847763822f6ba0609ded863f25289b8484d2c2619f51e1ede"
-    },
-    {
       "path": "sdks/go/CHANGELOG.md",
-      "sha256": "325b4262fe01370d95fe28dcc1cc9368538e9c534b4d4dea74e0a443fac15119"
+      "sha256": "0db320a0da9dc5eb9de3e1fb56dafb0975bbe0b8fb03586868693b1e195a45e9"
     },
     {
       "path": "sdks/go/LICENSE",
@@ -188,8 +196,12 @@
       "sha256": "ee69d9fff6c3aa693057a4b3dc812d47423b5593dbd8b58e7ef8aeae8282cfd2"
     },
     {
+      "path": "sdks/go/c2_checksum_test.go",
+      "sha256": "8fc56c1f7621746f28f3e4ea856ccc054a1765f3a4389661b6ecd3a63acaa027"
+    },
+    {
       "path": "sdks/go/client.go",
-      "sha256": "f5afb24ee16326a1e29c6ba719a4350cfaad61b494be1c1c72854aa9f14d2db5"
+      "sha256": "a229ffb1042f0aa9bc8b00d9ac2a2bda43a027afde5346b960ba105351bdb3f9"
     },
     {
       "path": "sdks/go/client_test.go",
@@ -209,27 +221,11 @@
     },
     {
       "path": "sdks/go/doc.go",
-      "sha256": "6226430619200fb6b00092747d3a297f5e0c3863feb01df65a99baab51a1645f"
+      "sha256": "dc1231508091d0ff5e6709cef2ce224b47a6dce96791407d6a2a439b9abacde8"
     },
     {
       "path": "sdks/go/errors.go",
       "sha256": "334eb463358a76c9f6726252daf255023bad26699f5b0e1a19a6c25caa1d2f75"
-    },
-    {
-      "path": "sdks/go/examples/batch/main.go",
-      "sha256": "09cd9d6a7c5d304bfdaf7743bb61e6a03cb61d55b8829fa071fcd5cd37690c72"
-    },
-    {
-      "path": "sdks/go/examples/check/main.go",
-      "sha256": "f4f753350f474ec0fa609351cd8baba3e86b85e2aef8b36cefe199faa57e135b"
-    },
-    {
-      "path": "sdks/go/examples/idempotent_write/main.go",
-      "sha256": "4b83f2e68fbf6d7c9a77be596d55ba1b8c34747b07b855d8141e0c841a989b82"
-    },
-    {
-      "path": "sdks/go/examples/paginate/main.go",
-      "sha256": "9c7abdd009010cb7afa000f33a76d274a49dda32bb70648bdc50a5e23d34fd17"
     },
     {
       "path": "sdks/go/go.mod",
@@ -248,30 +244,6 @@
       "sha256": "86f987a611c7a7939d39c7bbfb4760f28bc5c6d41569471240197ded062590c3"
     },
     {
-      "path": "sdks/go/internal/gen/main.go",
-      "sha256": "45b2207e596d4f30edcd01d0631d8b722d14f7ffc3a8175ca9c1439845d552c4"
-    },
-    {
-      "path": "sdks/go/internal/gen/main_test.go",
-      "sha256": "0ce9f8636e9a78184d3f03b5cb31c5c85c8909a5ddd63f2cad8822bc4b8c908c"
-    },
-    {
-      "path": "sdks/go/internal/gen/models.go",
-      "sha256": "92d024c2a5a242b97f9027548bb5be8cfa2a023c5c8a6d04a8b72b3674292b26"
-    },
-    {
-      "path": "sdks/go/internal/gen/provenance.go",
-      "sha256": "8edf6d1c12ed606dc655d6decf443d4ce60b8437f6d756b32e9ae85ed5354c40"
-    },
-    {
-      "path": "sdks/go/internal/gen/request_json.go",
-      "sha256": "b0d39d4c587af8127258acfd99a148bb825fd50274d26a9d92acd6e1cfaad18e"
-    },
-    {
-      "path": "sdks/go/internal/gen/serialization_tests.go",
-      "sha256": "4ce0da6b00690a0d3b53179e8d9406353ff0d35d04728fc912832811eb0265a4"
-    },
-    {
       "path": "sdks/go/json_value.go",
       "sha256": "1d6817a309f8789bfe2280bfbf7a816de62c188c5e221e3858b2e9fa2327803a"
     },
@@ -281,15 +253,15 @@
     },
     {
       "path": "sdks/go/models.provenance.json",
-      "sha256": "1416ceb9c925a7cbc67bb2f6d8156bd36c8272c7213314db454987ea94182ae6"
+      "sha256": "644009950b0ededa7c3ce9ee54e9d491c29e7fc8ab0bb141da4f5e6a6775476b"
     },
     {
       "path": "sdks/go/models_gen.go",
-      "sha256": "944da4c734e616d540a9a56b39b9f865730be6465e20db2496bc5f681a204d50"
+      "sha256": "b49688df5be95b610b66e24a62cc41f97028dadf0c8378cce411ef6b5f5d897d"
     },
     {
       "path": "sdks/go/models_serialization_gen_test.go",
-      "sha256": "df7a05ac895c4d6fb0a2d3b2c06d4e04645926cb65de20c6247001deceabc57a"
+      "sha256": "d30e24cf1fbf519105bc5a0c6fcf673e0b1fc83625bf459ecb663af831d8ebba"
     },
     {
       "path": "sdks/go/nil_field_test.go",
@@ -297,7 +269,7 @@
     },
     {
       "path": "sdks/go/ops_gen.go",
-      "sha256": "1faeaefecbc48fc9ebfb6b5444ed4e10be6462e43c8112f9f80c5525ef9e4cb9"
+      "sha256": "d7a5fa4aeb11d8b702dcb1bf2bd8eb3c06f577e6037b12c202cb3c82c049a290"
     },
     {
       "path": "sdks/go/patch.go",
@@ -344,12 +316,52 @@
       "sha256": "b07a7efe923ab3a4cca1a4a2acee907c48497d99bb1ee7857057f42faced5134"
     },
     {
+      "path": "sdks/go/examples/batch/main.go",
+      "sha256": "09cd9d6a7c5d304bfdaf7743bb61e6a03cb61d55b8829fa071fcd5cd37690c72"
+    },
+    {
+      "path": "sdks/go/examples/check/main.go",
+      "sha256": "f4f753350f474ec0fa609351cd8baba3e86b85e2aef8b36cefe199faa57e135b"
+    },
+    {
+      "path": "sdks/go/examples/idempotent_write/main.go",
+      "sha256": "4b83f2e68fbf6d7c9a77be596d55ba1b8c34747b07b855d8141e0c841a989b82"
+    },
+    {
+      "path": "sdks/go/examples/paginate/main.go",
+      "sha256": "9c7abdd009010cb7afa000f33a76d274a49dda32bb70648bdc50a5e23d34fd17"
+    },
+    {
+      "path": "sdks/go/internal/gen/main.go",
+      "sha256": "45b2207e596d4f30edcd01d0631d8b722d14f7ffc3a8175ca9c1439845d552c4"
+    },
+    {
+      "path": "sdks/go/internal/gen/main_test.go",
+      "sha256": "0ce9f8636e9a78184d3f03b5cb31c5c85c8909a5ddd63f2cad8822bc4b8c908c"
+    },
+    {
+      "path": "sdks/go/internal/gen/models.go",
+      "sha256": "92d024c2a5a242b97f9027548bb5be8cfa2a023c5c8a6d04a8b72b3674292b26"
+    },
+    {
+      "path": "sdks/go/internal/gen/provenance.go",
+      "sha256": "8edf6d1c12ed606dc655d6decf443d4ce60b8437f6d756b32e9ae85ed5354c40"
+    },
+    {
+      "path": "sdks/go/internal/gen/request_json.go",
+      "sha256": "b0d39d4c587af8127258acfd99a148bb825fd50274d26a9d92acd6e1cfaad18e"
+    },
+    {
+      "path": "sdks/go/internal/gen/serialization_tests.go",
+      "sha256": "f71002e52a7cb5a5e069e5ae0f37b382bb1977f6a3dfa9fac0acbe6ba053a458"
+    },
+    {
       "path": "sdks/java/.gitignore",
       "sha256": "b53ee26e6ff1da219b0563333a76d2c9ec19eec713d6ee54e11a1edacb0e9f3d"
     },
     {
       "path": "sdks/java/CHANGELOG.md",
-      "sha256": "4a5c2c2aa149d8ff0d280f915f033b59d37712bbc9a1048a281a2e95e9c5aa1e"
+      "sha256": "a43da2aeb06b548cdf60b87cb00626c4416eab781de3536a86f0d3e958c0c9fa"
     },
     {
       "path": "sdks/java/LICENSE",
@@ -358,6 +370,10 @@
     {
       "path": "sdks/java/README.md",
       "sha256": "cf1c01b4c9d43283b4e14345a79e470e305af10753c281d794e1eb424034ecaf"
+    },
+    {
+      "path": "sdks/java/pom.xml",
+      "sha256": "b8f392c542aab5f2842a8c26b97ef401de90abc794628bbdf8552a70cd670511"
     },
     {
       "path": "sdks/java/examples/CheckExample.java",
@@ -372,12 +388,8 @@
       "sha256": "a66f6c864e77f7f305668ec200508b1112d9a80c37b1dbf49ffa4efe03bdb42d"
     },
     {
-      "path": "sdks/java/pom.xml",
-      "sha256": "cf719d5f56f6afeb48fe57f35a83e951bdb7fcebf75adfb111dc79cf269a4d8c"
-    },
-    {
       "path": "sdks/java/src/main/java/com/authgebra/client/AdminClient.java",
-      "sha256": "d6399da4e9e821407014f56d7be6a64916c74309e44a8e9e6b518965b0f69ae8"
+      "sha256": "0f9ef78ccdf5c07ea6818359ed8104e5f9f48fa0f196a1501857d9fefe26d11a"
     },
     {
       "path": "sdks/java/src/main/java/com/authgebra/client/ApiException.java",
@@ -425,7 +437,7 @@
     },
     {
       "path": "sdks/java/src/main/java/com/authgebra/client/Http.java",
-      "sha256": "1cfc7f09a1156ea34b6304b7f52a1ce094448eb6c6498afa0e74162572abda99"
+      "sha256": "20e9a16f17eeaf626d8bd8b352203a272f2ac7af04910114c6d46abfaa4716b7"
     },
     {
       "path": "sdks/java/src/main/java/com/authgebra/client/JsonField.java",
@@ -433,11 +445,11 @@
     },
     {
       "path": "sdks/java/src/main/java/com/authgebra/client/Models.java",
-      "sha256": "0904011385bb24b13ac30982e3de8ce42f4c8fa90cffe959136d06d4950c24f9"
+      "sha256": "f726a20d61ad0fe30d1360d9b41d7ed899d1b81ca0fb63039f8e96c5b7615cf4"
     },
     {
       "path": "sdks/java/src/main/java/com/authgebra/client/OpenApiDigest.java",
-      "sha256": "677af7bf722958ff5763a55fb3bb1d6e129496e1173b95443e42a2963e0208e1"
+      "sha256": "4992a7b00d6e3878429ad86a326beba16913e5b1210347ce82f0454b27d44965"
     },
     {
       "path": "sdks/java/src/main/java/com/authgebra/client/PagedData.java",
@@ -477,7 +489,7 @@
     },
     {
       "path": "sdks/java/src/main/java/com/authgebra/client/Version.java",
-      "sha256": "f1ff57ca0dae680baebd451271f052d4cef71df35b03a2e604f5b738e3f9757a"
+      "sha256": "627b2bcc85bec2092525f145b92bc7285b1285bc98bad436c78ff20a0df0c3f8"
     },
     {
       "path": "sdks/java/src/main/java/com/authgebra/client/Violation.java",
@@ -485,7 +497,11 @@
     },
     {
       "path": "sdks/java/src/main/java/com/authgebra/client/models.provenance.json",
-      "sha256": "56a5248789f1b3d3f6485fcb62516be9ac12aa749463c46da2784e76089e664e"
+      "sha256": "1992cacf621a568dfb7d379c0037003544d326077b96b74dd2386a380d1b33e4"
+    },
+    {
+      "path": "sdks/java/src/test/java/com/authgebra/client/C2ChecksumProtocolTest.java",
+      "sha256": "636d13630024229735b15e647c667a54e2154edab6ad5363ae81827cf2eb6f3a"
     },
     {
       "path": "sdks/java/src/test/java/com/authgebra/client/ContractCoverageTest.java",
@@ -556,16 +572,12 @@
       "sha256": "791b7146d4a0611d0198239fe4d579ed3f087086e1c0a1b28743c30cc859e5a2"
     },
     {
-      "path": "sdks/mise.toml",
-      "sha256": "e3aa585037702bba5366cccccf936bfb7d9e041c16ddf28e6ace23209f15fedf"
-    },
-    {
       "path": "sdks/python/.gitignore",
       "sha256": "0addff64ea424313fbc5615ce90043c1f68d76b38c5244f5dc76f46b09445143"
     },
     {
       "path": "sdks/python/CHANGELOG.md",
-      "sha256": "3427490884d50299ad1c3084b6587b5e9f671f9413c2ec8803c00daa90615229"
+      "sha256": "0309457c70221b467930ab9295039b4c19996462776771c79b7aad517d2a8371"
     },
     {
       "path": "sdks/python/LICENSE",
@@ -574,6 +586,10 @@
     {
       "path": "sdks/python/README.md",
       "sha256": "d3dabb1e78ac7841ea25bf3ac295e955ba27f73fe85e6ba5b15720b503f38441"
+    },
+    {
+      "path": "sdks/python/pyproject.toml",
+      "sha256": "7b4d712f89b42a9a47a53d1c760bba22719eeed80ab04a9c731116e8a4568322"
     },
     {
       "path": "sdks/python/examples/async_check.py",
@@ -588,10 +604,6 @@
       "sha256": "7671feeedfc176a7cb6dfcfa6cdb445aa817884be627767486831fc017b426f8"
     },
     {
-      "path": "sdks/python/pyproject.toml",
-      "sha256": "5d3f5529f891762479af112f7f0e97c91a9b02783507c89d0d76beb66a4f99e2"
-    },
-    {
       "path": "sdks/python/src/authgebra/__init__.py",
       "sha256": "e47ab0cc9642a7b2eec00c24ce82b0c22c57d9878b1025c86dd694b4546fa871"
     },
@@ -600,36 +612,8 @@
       "sha256": "1b97b947fb9f1b0446574124eaf6737f4bc2841e91f15fbbdd028be925c8e4a8"
     },
     {
-      "path": "sdks/python/src/authgebra/_generated/__init__.py",
-      "sha256": "be61a8646001ebb85a6e4af14681da65541423f4fa3044e6c0965904a84f3cbc"
-    },
-    {
-      "path": "sdks/python/src/authgebra/_generated/aio.py",
-      "sha256": "70ad8286b17be461f370d857a0c31ea001c6f10dfd6b27aaee028af874c4ad2a"
-    },
-    {
-      "path": "sdks/python/src/authgebra/_generated/codes.py",
-      "sha256": "0f5a0a073193d3059e8a392599f43409a47156b0395b4a62a1744819e313a779"
-    },
-    {
-      "path": "sdks/python/src/authgebra/_generated/models.py",
-      "sha256": "81009f540ac3b08d4cd43a75c7268fbfa326eb5f0356f512d9155590fcdc05e9"
-    },
-    {
-      "path": "sdks/python/src/authgebra/_generated/operations.py",
-      "sha256": "d2be885e97973b6f04688f9a1d3cfd9a1ff8228f3d633406b54dafe805525af5"
-    },
-    {
-      "path": "sdks/python/src/authgebra/_generated/provenance.json",
-      "sha256": "ddd0b65f6c6e491c37e2623a147b4fab7e00e6bd486da78b49d8291acf48f0fd"
-    },
-    {
-      "path": "sdks/python/src/authgebra/_generated/sync.py",
-      "sha256": "3a0856243e80bbaad68357fcbd9cd23dba98da21a4d104f32ff89513d1272cf4"
-    },
-    {
       "path": "sdks/python/src/authgebra/_model.py",
-      "sha256": "5cc5c494e4ab61ba8b5233c538b3ee7ea5f846a2489358054ab18aecb3532337"
+      "sha256": "07aa392d4275c80669ff780eb592046d67adca69d30921f608078148e0a1346d"
     },
     {
       "path": "sdks/python/src/authgebra/_parse.py",
@@ -637,7 +621,7 @@
     },
     {
       "path": "sdks/python/src/authgebra/_version.py",
-      "sha256": "f8db1efeb0dc6941aa9379b8a21647df6035369e618d6baa616e83c8364f99ed"
+      "sha256": "c68384b8a8d7bda3d12977a3a025ee3cd1689cd95590b25b7e9b71a130190864"
     },
     {
       "path": "sdks/python/src/authgebra/aclient.py",
@@ -664,6 +648,54 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
+      "path": "sdks/python/src/authgebra/_generated/__init__.py",
+      "sha256": "be61a8646001ebb85a6e4af14681da65541423f4fa3044e6c0965904a84f3cbc"
+    },
+    {
+      "path": "sdks/python/src/authgebra/_generated/aio.py",
+      "sha256": "0fd049c9b3bd301c9c07e883bf358a48c82d1b5295f8ec769c34eb0ce54661b6"
+    },
+    {
+      "path": "sdks/python/src/authgebra/_generated/codes.py",
+      "sha256": "0f5a0a073193d3059e8a392599f43409a47156b0395b4a62a1744819e313a779"
+    },
+    {
+      "path": "sdks/python/src/authgebra/_generated/models.py",
+      "sha256": "1c509ba50dd70a7fb4c1903ab1050be5cfe4be8c53f6b63a679968c783ec2542"
+    },
+    {
+      "path": "sdks/python/src/authgebra/_generated/operations.py",
+      "sha256": "74a18fdcb0f58a7dd84fb9d41fdd4fd6537d1842107bf19529c64d495fde3149"
+    },
+    {
+      "path": "sdks/python/src/authgebra/_generated/provenance.json",
+      "sha256": "6eb506f20ee40faebbcafb9a43765d1072e8ef794c5bb4869de8098cfd3e61d3"
+    },
+    {
+      "path": "sdks/python/src/authgebra/_generated/sync.py",
+      "sha256": "41dd5428dc45025e49ba5b20bb8e1002b6f3ebf9ab714a57ac8a0fb280576d6f"
+    },
+    {
+      "path": "sdks/python/src/authgebra.egg-info/PKG-INFO",
+      "sha256": "768906210e8a3031b677c9413f071b0ed77bd504015304130197f32a6fde33ba"
+    },
+    {
+      "path": "sdks/python/src/authgebra.egg-info/SOURCES.txt",
+      "sha256": "2d661cf956721401eeab7ea12a726e84f7922edaab1685cfa2c89ade06ff609f"
+    },
+    {
+      "path": "sdks/python/src/authgebra.egg-info/dependency_links.txt",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "sdks/python/src/authgebra.egg-info/requires.txt",
+      "sha256": "b0fb2607366b7ac9d6a02d6e14aa52c9e595e8862d1ae30985be93fe54d45b0d"
+    },
+    {
+      "path": "sdks/python/src/authgebra.egg-info/top_level.txt",
+      "sha256": "50957a4dd5197381514086df393d457976c605fb9dbfa33b6aefd1608da595b3"
+    },
+    {
       "path": "sdks/python/tests/__init__.py",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
@@ -673,7 +705,7 @@
     },
     {
       "path": "sdks/python/tests/test_behavior.py",
-      "sha256": "d3aecf8185e10fbf44faa481728f405e1b0dc3441b06ac13425948e6fbc7919f"
+      "sha256": "a3fede477c4b27ce9bb37285efed6d4d0c0b6a12b230b8419690ea657cc31c7d"
     },
     {
       "path": "sdks/python/tests/test_examples.py",
@@ -685,11 +717,11 @@
     },
     {
       "path": "sdks/python/tests/test_integration.py",
-      "sha256": "5999cdf263c359fca3366d81dd1b634e0a83318a071b8a55c126f40d1491abf1"
+      "sha256": "660d268d6b00cccb80296f1cb19dcaa50b529c18007417beeb58b96753ba574c"
     },
     {
       "path": "sdks/python/tests/test_operations.py",
-      "sha256": "bc61af3d404e70358077b2435f066c16ba9effc1ee25480e343e54b30f2201df"
+      "sha256": "e30ddbf7f090ace68bcdbf900887820fdf6c00704ad14b0cac829087de597f84"
     },
     {
       "path": "sdks/python/tests/test_tls.py",
@@ -697,7 +729,7 @@
     },
     {
       "path": "sdks/python/tests/test_typed_models.py",
-      "sha256": "9b4c8669ac1a111a2cfb919e86e264614e87f4dcaa23e4b680977403b8f69bbe"
+      "sha256": "de5a2179e1f197ecb6c357bc98df4519f1a717294f28279db96f2f1fca964e0a"
     },
     {
       "path": "sdks/python/tools/generate.py",
@@ -709,11 +741,11 @@
     },
     {
       "path": "sdks/rust/CHANGELOG.md",
-      "sha256": "a4100b0dc39534aabb29a5026f01f88b7d698ea8cb94208a60d89e028d96fce5"
+      "sha256": "d3085587569bd31173e0a5468688fde892c528d683e7195310237d48a02e66d4"
     },
     {
       "path": "sdks/rust/Cargo.toml",
-      "sha256": "6545cc1c54cfb6cc539215073a9098b1e8086722e340add4b769c207e4a4d29b"
+      "sha256": "e6b46ff61238e0f9e2a0d1ec6715a9ee5e14bd7a3824b5956bcfac398d74c2f2"
     },
     {
       "path": "sdks/rust/LICENSE",
@@ -756,26 +788,6 @@
       "sha256": "7840feb6b32f1fcaef5fbeddee81b0cdfac8b6d1290673204fcd506220c9501d"
     },
     {
-      "path": "sdks/rust/src/generated/admin.rs",
-      "sha256": "5b9e7b274efd993dc9630d3540d85f1cdfdf06e619cacd6350a63a27f4f564eb"
-    },
-    {
-      "path": "sdks/rust/src/generated/mod.rs",
-      "sha256": "a3242224940efaf7c74f8fd1d428691b62a764d168cf502aa50842befedb3aea"
-    },
-    {
-      "path": "sdks/rust/src/generated/model_tests.rs",
-      "sha256": "975066478986bc4f270934f056d8954c999e94beaf955abe4a61a263aab1e7d0"
-    },
-    {
-      "path": "sdks/rust/src/generated/models.provenance.json",
-      "sha256": "47c25130be75fb7c4bc47ca5342c08fcd7d387158c405fe134b54360a5bbae74"
-    },
-    {
-      "path": "sdks/rust/src/generated/models.rs",
-      "sha256": "ad6b2edc8564a483889e9e05ee7a48fafdda0e4571c3b7e64f958c7dd0372d33"
-    },
-    {
       "path": "sdks/rust/src/lib.rs",
       "sha256": "5a2bcfb96c1aedb48458e9c63ef4aa2348b1b6cbb5cd0fe8fcbccb688b913700"
     },
@@ -785,19 +797,35 @@
     },
     {
       "path": "sdks/rust/src/serde_helpers.rs",
-      "sha256": "c8e4530b09018777f22dcb4977e0280ec16dab44976ee6f6a41ac09c624dc37f"
+      "sha256": "c6dafc1cac8e76531de70069fd777ebc3c27a72f978793dc5bf29d2b299d01a1"
     },
     {
       "path": "sdks/rust/src/trace.rs",
       "sha256": "390577227f71a4f359fa195061386a8b4968b4a5c8981f8d4f65c7d3479857c9"
     },
     {
-      "path": "sdks/rust/tests/behavior.rs",
-      "sha256": "cafa82bcb172f293c3c496d5d22fbfdbf441f54c87a948ed9b8f8e429a6f224e"
+      "path": "sdks/rust/src/generated/admin.rs",
+      "sha256": "49a93d3b358c05e0910fc3b7979a6c4f19ffd5ca05d5beb7f89cae0f991ea591"
     },
     {
-      "path": "sdks/rust/tests/common/mod.rs",
-      "sha256": "8ebb71a80d7e6ac8904791bde9ff06922e37b2a5798d5afd22fa210454f63777"
+      "path": "sdks/rust/src/generated/mod.rs",
+      "sha256": "a3242224940efaf7c74f8fd1d428691b62a764d168cf502aa50842befedb3aea"
+    },
+    {
+      "path": "sdks/rust/src/generated/model_tests.rs",
+      "sha256": "37e0364e52e9cc3445a16a1e59f464951ea891ae49eeebb5e364885c26963ccb"
+    },
+    {
+      "path": "sdks/rust/src/generated/models.provenance.json",
+      "sha256": "7b9d7a905dfe5d4bf8665a04d4362dd72cd1f3b4a425208f77f189a92b1dec9a"
+    },
+    {
+      "path": "sdks/rust/src/generated/models.rs",
+      "sha256": "0223157ea5fe1aed654ae22b16b19d0aa5b4d9ced420b301d6b3dfc188b7fba5"
+    },
+    {
+      "path": "sdks/rust/tests/behavior.rs",
+      "sha256": "d6f9760d4a1a69ba9ac651b1f00df2015b7d8936f449edc28fbfaa38f61e9e28"
     },
     {
       "path": "sdks/rust/tests/conformance.rs",
@@ -813,15 +841,19 @@
     },
     {
       "path": "sdks/rust/tests/model_semantics.rs",
-      "sha256": "7b65c74f4370a87693bf53a9f4919ff95556f68434f198402463baba3f48a53e"
+      "sha256": "b6fa12403b625b761f4de8084c11e15f95e7de434464a0bd3f5a11a39ea950a4"
     },
     {
       "path": "sdks/rust/tests/tls.rs",
       "sha256": "21eeb1b2f1cc42327b4038bd488871197d7164c3c699a65aa6aaba9fa42d3a24"
     },
     {
+      "path": "sdks/rust/tests/common/mod.rs",
+      "sha256": "8ebb71a80d7e6ac8904791bde9ff06922e37b2a5798d5afd22fa210454f63777"
+    },
+    {
       "path": "sdks/rust/tools/gen.py",
-      "sha256": "ead311ca345daec67f9b89c285a113df7f85f76c3d55189ecdce507a0d27b6ab"
+      "sha256": "c368b23319e83d7bbebd1a3545ebe5251c4e3e8f63a4500af45ef13c439f9760"
     },
     {
       "path": "sdks/rust/tools/test_gen.py",
@@ -833,7 +865,7 @@
     },
     {
       "path": "sdks/zig/CHANGELOG.md",
-      "sha256": "3768ce1d1134536121857df7eafc6b2dc63f3494a7908cd5d938491919f0467b"
+      "sha256": "f6db9ba1562c646f99b6a2e3454950393ef980d92875f4b96cfcd643e7954904"
     },
     {
       "path": "sdks/zig/LICENSE",
@@ -849,7 +881,7 @@
     },
     {
       "path": "sdks/zig/build.zig.zon",
-      "sha256": "270a6d37c6341351fbe9b521995bf64dfc8f3464c054b8716b119fad62d7d067"
+      "sha256": "75588b8a1547e025788bd970b0c79dca696348949b8f70061cfb0c5d360e442f"
     },
     {
       "path": "sdks/zig/examples/check.zig",
@@ -861,7 +893,7 @@
     },
     {
       "path": "sdks/zig/src/admin_ops.zig",
-      "sha256": "43e44f1b6bbe683e9f49097a86b4613d1343a812b3ada08c9b5e2003dca17fcf"
+      "sha256": "8ff347f92b165386d092da7971d1606c22dd5f156f59e5a9498bdaf668ad9b32"
     },
     {
       "path": "sdks/zig/src/authorization.zig",
@@ -869,11 +901,11 @@
     },
     {
       "path": "sdks/zig/src/behavior_test.zig",
-      "sha256": "200b53e3433b479535c0b476e734fc9ae79531e1a5290b190126c4f82fbdcb50"
+      "sha256": "a5f9dc9142006d7f49f5c6a9ed711c0cf04988a3986ebeb75787f6b5e9d07e2e"
     },
     {
       "path": "sdks/zig/src/client.zig",
-      "sha256": "ebb561227fe1e6ec64701a50df65791ae7d5478fd5895e805fe730628649e7d6"
+      "sha256": "7c243aec3aaff0366bb672c7135257b81f607b6110bd0bdf4b16349c7e3086b2"
     },
     {
       "path": "sdks/zig/src/conformance_test.zig",
@@ -893,23 +925,23 @@
     },
     {
       "path": "sdks/zig/src/model_roundtrip_test.zig",
-      "sha256": "bac415e845bde1d365a8f7f3356a5b481e65c728756908f730119488559de400"
+      "sha256": "2a5ec4695d3af58f4d812f9d30ce861a9955576320bb77413898c0be7782ece3"
     },
     {
       "path": "sdks/zig/src/model_support.zig",
-      "sha256": "eefece26facd0cf2da3c52390dbf56db7def46535bab47932dde3278cc5cf490"
+      "sha256": "6bd70b7be18d144bb00f4f3093b7fdf4ee83f920f10a71d359c7bd8fbdf2cbe0"
     },
     {
       "path": "sdks/zig/src/model_test.zig",
-      "sha256": "34a6eee48f40e01be6bff430702913c178de94d0d1599edff33bf4ca9331ace7"
+      "sha256": "d737fcb6b52e971346002b744332c89bbbce98b2e78e8fdfac5ad789f525980a"
     },
     {
       "path": "sdks/zig/src/models.provenance.json",
-      "sha256": "736f6fcb3bdf2cece89a49c58bc5a6a19de0ec6e61f9b2f3352ffffd4bb8ec80"
+      "sha256": "400092797642c2af2e48ffe2de8d5b7c67011a5b2cfdc0bfbc1dfb3613c42db3"
     },
     {
       "path": "sdks/zig/src/models.zig",
-      "sha256": "31c1c997c8681c8750c1f1770c5aa169da2936e08e37192bcc1f9319ccf1a44d"
+      "sha256": "faea73a2eae66ba0e7765d5fbb79a4587c49c1eb01b6bcf560f3588845b3fca0"
     },
     {
       "path": "sdks/zig/src/root.zig",
@@ -937,15 +969,11 @@
     },
     {
       "path": "sdks/zig/tools/model_gen.py",
-      "sha256": "2368ddac73f8e1f75dacb24ce784531af44a685f0900832072a6cfb743a8b05e"
+      "sha256": "08fea408c0abb66afdb20f4d89162b10cb7bee55fb164d72cb3cdecfbc40e2f0"
     },
     {
       "path": "sdks/zig/tools/test_gen_admin.py",
       "sha256": "4ca5ac376105fad2e749cad372c10c078a318b5a4bf6dea38a3e78a4d2931cac"
-    },
-    {
-      "path": "SDK-SIGNING-KEY.asc",
-      "sha256": "9d4708deee0b54f775d2a4810909996cb5b4f1f7b2379f583b8e015fac24141e"
     }
   ],
   "export_policy": "SDK source, reviewed contracts and fixtures only; SDK-only public documentation; no server or private history.",

@@ -258,6 +258,18 @@ public final class AdminClient {
             return changePassword(body, CallOptions.defaults());
         }
 
+        private static final Http.Operation FEDERATED_LOGIN = new Http.Operation("federated_login", "POST", "/api/v1/auth/federated/login", Set.of(), Set.of(), Http.Kind.ENVELOPE, false);
+
+        /** {@code POST /api/v1/auth/federated/login}. */
+        public Result<Models.LoginResponse> federatedLogin(Models.FederatedLoginRequest body, CallOptions options) {
+            return http.call(FEDERATED_LOGIN, NO_ARGS, null, body, options, new TypeReference<Models.LoginResponse>() {});
+        }
+
+        /** Same as above with default {@link CallOptions}. */
+        public Result<Models.LoginResponse> federatedLogin(Models.FederatedLoginRequest body) {
+            return federatedLogin(body, CallOptions.defaults());
+        }
+
         private static final Http.Operation LOGIN = new Http.Operation("login", "POST", "/api/v1/auth/login", Set.of(), Set.of(), Http.Kind.ENVELOPE, false);
 
         /** {@code POST /api/v1/auth/login}. */

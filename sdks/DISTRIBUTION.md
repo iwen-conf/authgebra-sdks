@@ -1,3 +1,18 @@
+# SDK distribution
+
+**0.2.0 (GitHub PUBLISHED — 2026-12-03):** C2 checksum contract (`c2:` + 64 lowercase hex), ADR-30 trusted federated login (`POST /api/v1/auth/federated/login`, 102 operations / 207 schemas / 1066 fields; OpenAPI SHA256 `069a98555159235009c2c99b864ad265522599df82296d7b07c656ca439a5b28`).
+
+| Channel | 0.2.0 status |
+|---|---|
+| Private server repo `iwen-conf/authgebra` | source present; OpenAPI `info.version` 0.2.0 |
+| Public mirror `iwen-conf/authgebra-sdks` | **PUBLISHED** — tags `v0.2.0` & `sdks/go/v0.2.0` (`go get github.com/iwen-conf/authgebra-sdks/sdks/go@v0.2.0`) |
+| GitHub Release | **PUBLISHED** — https://github.com/iwen-conf/authgebra-sdks/releases/tag/v0.2.0 |
+| PyPI `authgebra` | not uploaded yet (per owner decision); keep installing `authgebra==0.1.0` or GitHub source archive |
+| crates.io `authgebra-client` | not uploaded yet (per owner decision); keep `authgebra-client@=0.1.0` or git tag `v0.2.0` |
+| Maven Central | still CANCELLED |
+
+Published 0.1.0 artifacts and tags remain untouched. Server evaluation binaries & Lazycat LPK are distributed separately at https://releases.iluwen.cn/.
+
 # SDK 0.1.0 distribution
 
 The public SDK repository is https://github.com/iwen-conf/authgebra-sdks.

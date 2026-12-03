@@ -160,20 +160,21 @@ def decode(pointer: str, value: object, *, request: bool = False) -> object:
     if kind == "string":
         if not isinstance(value, str):
             raise ValueError(f"string required at {pointer}")
+        pattern = schema.get("pattern")
+        c2_root = isinstance(pattern, str) and pattern == "^c2:[0-9a-f]{64}$"
         if request:
             minimum, maximum = schema.get("minLength"), schema.get("maxLength")
             if isinstance(minimum, int) and len(value) < minimum:
                 raise ValueError(f"string too short at {pointer}")
             if isinstance(maximum, int) and len(value) > maximum:
                 raise ValueError(f"string too long at {pointer}")
-            pattern = schema.get("pattern")
-            if isinstance(pattern, str) and re.fullmatch(pattern, value) is None:
-                raise ValueError(f"string pattern mismatch at {pointer}")
             if schema.get("format") == "uuid":
                 try:
                     uuid.UUID(value)
                 except ValueError:
                     raise ValueError(f"UUID required at {pointer}") from None
+        if (request or c2_root) and isinstance(pattern, str) and re.fullmatch(pattern, value) is None:
+            raise ValueError(f"string pattern mismatch at {pointer}")
         return value
     if kind in ("integer", "number"):
         if isinstance(value, bool) or not isinstance(value, (int, float)) or (kind == "integer" and not isinstance(value, int)):

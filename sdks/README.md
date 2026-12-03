@@ -1,8 +1,8 @@
 # Authgebra 官方 SDK
 
-SDK `0.1.0` 的公开分发仓库为 [authgebra-sdks](https://github.com/iwen-conf/authgebra-sdks)，
+SDK `0.2.0`（及历史 `0.1.0`）的公开分发仓库为 [authgebra-sdks](https://github.com/iwen-conf/authgebra-sdks)，
 保留专有商业许可证；各语言安装方法与 registry 边界见 [DISTRIBUTION.md](DISTRIBUTION.md)。
-This public SDK-only mirror contains SDKs, contracts and fixtures; it contains no server source.
+本仓库包含私有服务端，不作为公开镜像；公开镜像只包含 SDK、契约和测试夹具。
 
 五个语言的 SDK 是同一套 `/api/v1` HTTP API 的薄封装：**不做任何授权计算**（不实现 RBAC/ABAC/ReBAC）。
 

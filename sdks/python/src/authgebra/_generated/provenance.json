@@ -177,6 +177,12 @@
       "responseDataPointer": "#/components/schemas/ApiResponse_AuthOkDto/properties/data"
     },
     {
+      "operationId": "federated_login",
+      "request": "FederatedLoginRequest",
+      "response": "FederatedLoginResponse",
+      "responseDataPointer": "#/components/schemas/ApiResponse_LoginResponse/properties/data"
+    },
+    {
       "operationId": "list_sessions",
       "request": null,
       "response": "ListSessionsResponse",
@@ -7789,6 +7795,43 @@
     {
       "fields": [
         {
+          "name": "device_label",
+          "pointer": "#/components/schemas/FederatedLoginRequest/properties/device_label"
+        },
+        {
+          "name": "method",
+          "pointer": "#/components/schemas/FederatedLoginRequest/properties/method"
+        },
+        {
+          "name": "subject_id",
+          "pointer": "#/components/schemas/FederatedLoginRequest/properties/subject_id"
+        }
+      ],
+      "file": "sdks/python/src/authgebra/_generated/models.py",
+      "pointer": "#/components/schemas/FederatedLoginRequest",
+      "type": "FederatedLoginRequest"
+    },
+    {
+      "fields": [],
+      "file": "sdks/python/src/authgebra/_generated/models.py",
+      "pointer": "#/components/schemas/FederatedLoginRequest/properties/device_label",
+      "type": "str | None"
+    },
+    {
+      "fields": [],
+      "file": "sdks/python/src/authgebra/_generated/models.py",
+      "pointer": "#/components/schemas/FederatedLoginRequest/properties/method",
+      "type": "str"
+    },
+    {
+      "fields": [],
+      "file": "sdks/python/src/authgebra/_generated/models.py",
+      "pointer": "#/components/schemas/FederatedLoginRequest/properties/subject_id",
+      "type": "str"
+    },
+    {
+      "fields": [
+        {
           "name": "generated_at_rfc3339",
           "pointer": "#/components/schemas/IdentitySnapshotSummaryDto/properties/generated_at_rfc3339"
         },
@@ -15056,6 +15099,54 @@
       "fields": [],
       "file": "sdks/python/src/authgebra/_generated/models.py",
       "pointer": "#/paths/~1api~1v1~1auth~1change-password/post/responses/503/content/application~1json/schema",
+      "type": "ApiErrorBody"
+    },
+    {
+      "fields": [],
+      "file": "sdks/python/src/authgebra/_generated/models.py",
+      "pointer": "#/paths/~1api~1v1~1auth~1federated~1login/post/responses/200/content/application~1json/schema",
+      "type": "ApiResponse_LoginResponse"
+    },
+    {
+      "fields": [],
+      "file": "sdks/python/src/authgebra/_generated/models.py",
+      "pointer": "#/paths/~1api~1v1~1auth~1federated~1login/post/responses/400/content/application~1json/schema",
+      "type": "ApiErrorBody"
+    },
+    {
+      "fields": [],
+      "file": "sdks/python/src/authgebra/_generated/models.py",
+      "pointer": "#/paths/~1api~1v1~1auth~1federated~1login/post/responses/401/content/application~1json/schema",
+      "type": "ApiErrorBody"
+    },
+    {
+      "fields": [],
+      "file": "sdks/python/src/authgebra/_generated/models.py",
+      "pointer": "#/paths/~1api~1v1~1auth~1federated~1login/post/responses/403/content/application~1json/schema",
+      "type": "ApiErrorBody"
+    },
+    {
+      "fields": [],
+      "file": "sdks/python/src/authgebra/_generated/models.py",
+      "pointer": "#/paths/~1api~1v1~1auth~1federated~1login/post/responses/413/content/application~1json/schema",
+      "type": "ApiErrorBody"
+    },
+    {
+      "fields": [],
+      "file": "sdks/python/src/authgebra/_generated/models.py",
+      "pointer": "#/paths/~1api~1v1~1auth~1federated~1login/post/responses/422/content/application~1json/schema",
+      "type": "ApiErrorBody"
+    },
+    {
+      "fields": [],
+      "file": "sdks/python/src/authgebra/_generated/models.py",
+      "pointer": "#/paths/~1api~1v1~1auth~1federated~1login/post/responses/429/content/application~1json/schema",
+      "type": "ApiErrorBody"
+    },
+    {
+      "fields": [],
+      "file": "sdks/python/src/authgebra/_generated/models.py",
+      "pointer": "#/paths/~1api~1v1~1auth~1federated~1login/post/responses/503/content/application~1json/schema",
       "type": "ApiErrorBody"
     },
     {

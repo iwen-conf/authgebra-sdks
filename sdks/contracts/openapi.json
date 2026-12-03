@@ -1781,7 +1781,8 @@
                 "type": "integer"
               },
               "checksum": {
-                "description": "已发布快照逻辑 checksum。",
+                "description": "C2 snapshot commitment (`c2:` + 64 lowercase hex).",
+                "pattern": "^c2:[0-9a-f]{64}$",
                 "type": "string"
               },
               "effect": {
@@ -4466,6 +4467,33 @@
         },
         "type": "object"
       },
+      "FederatedLoginRequest": {
+        "additionalProperties": false,
+        "description": "`POST /api/v1/auth/federated/login`（ADR-30）：服务主体断言外部因子已完成。",
+        "properties": {
+          "device_label": {
+            "description": "设备标签（可选）。",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "method": {
+            "description": "已完成的外部因子：`webauthn` / `wechat`。",
+            "type": "string"
+          },
+          "subject_id": {
+            "description": "目标用户。",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject_id",
+          "method"
+        ],
+        "type": "object"
+      },
       "IdentitySnapshotSummaryDto": {
         "description": "身份快照就绪摘要。",
         "properties": {
@@ -4523,7 +4551,8 @@
         "description": "影响预览的 before 基准。",
         "properties": {
           "checksum": {
-            "description": "逻辑 checksum。",
+            "description": "C2 snapshot commitment (`c2:` + 64 lowercase hex).",
+            "pattern": "^c2:[0-9a-f]{64}$",
             "type": "string"
           },
           "generation": {
@@ -7322,7 +7351,8 @@
             "type": "integer"
           },
           "checksum": {
-            "description": "已发布快照逻辑 checksum。",
+            "description": "C2 snapshot commitment (`c2:` + 64 lowercase hex).",
+            "pattern": "^c2:[0-9a-f]{64}$",
             "type": "string"
           },
           "effect": {
@@ -8898,7 +8928,7 @@
       "name": "UNLICENSED"
     },
     "title": "Authgebra API",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -9820,6 +9850,111 @@
           "auth"
         ],
         "x-authgebra-authn": "bearer_assurance"
+      }
+    },
+    "/api/v1/auth/federated/login": {
+      "post": {
+        "operationId": "federated_login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FederatedLoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_LoginResponse"
+                }
+              }
+            },
+            "description": "authenticated（服务主体断言外部因子已完成）"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            },
+            "description": "INVALID_REQUEST"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            },
+            "description": "AUTH_REQUIRED / INVALID_CREDENTIALS"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            },
+            "description": "FORBIDDEN（无 auth:federated_login 或策略要求 MFA）"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            },
+            "description": "PAYLOAD_TOO_LARGE"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            },
+            "description": "VALIDATION_ERROR"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            },
+            "description": "RATE_LIMITED"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            },
+            "description": "NOT_READY"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/api/v1/auth/login": {

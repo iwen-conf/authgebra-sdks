@@ -61,7 +61,7 @@ test "generated model ApiResponse_ExplainResponse roundtrip" {
     try roundtrip(models.ApiResponse_ExplainResponse, "{\"data\":{\"decision\":\"x\",\"policies\":[],\"reason_code\":\"x\",\"total_steps\":0,\"truncated\":false}}");
 }
 test "generated model ApiResponse_ImpactPreviewDto roundtrip" {
-    try roundtrip(models.ApiResponse_ImpactPreviewDto, "{\"data\":{\"acknowledgement\":{\"binding\":{\"baseline_generation\":0,\"content_digest\":\"x\",\"evaluated\":0,\"mode\":\"x\",\"policy_id\":\"00000000-0000-4000-8000-000000000001\",\"risk_fingerprint\":\"x\",\"version_id\":\"00000000-0000-4000-8000-000000000001\"},\"expires_at\":\"x\",\"issued_at\":\"x\"},\"affected_resources\":0,\"affected_subjects\":0,\"baseline\":{\"checksum\":\"x\",\"generation\":0,\"revision\":0},\"candidate\":{\"code\":\"x\",\"content_digest\":\"x\",\"draft_version\":0,\"effect\":\"x\",\"policy_id\":\"00000000-0000-4000-8000-000000000001\",\"version_id\":\"00000000-0000-4000-8000-000000000001\"},\"differences\":{\"allow_to_deny\":0,\"deny_to_allow\":0,\"unchanged_allow\":0,\"unchanged_deny\":0},\"evaluated_at\":\"x\",\"mode\":{\"kind\":\"x\",\"universe\":0},\"query_shape\":\"x\",\"risk\":{\"fingerprint\":\"x\",\"high_risk\":false,\"reasons\":[]},\"samples\":[],\"samples_truncated\":false,\"touches_sensitive_permission\":false}}");
+    try roundtrip(models.ApiResponse_ImpactPreviewDto, "{\"data\":{\"acknowledgement\":{\"binding\":{\"baseline_generation\":0,\"content_digest\":\"x\",\"evaluated\":0,\"mode\":\"x\",\"policy_id\":\"00000000-0000-4000-8000-000000000001\",\"risk_fingerprint\":\"x\",\"version_id\":\"00000000-0000-4000-8000-000000000001\"},\"expires_at\":\"x\",\"issued_at\":\"x\"},\"affected_resources\":0,\"affected_subjects\":0,\"baseline\":{\"checksum\":\"c2:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"generation\":0,\"revision\":0},\"candidate\":{\"code\":\"x\",\"content_digest\":\"x\",\"draft_version\":0,\"effect\":\"x\",\"policy_id\":\"00000000-0000-4000-8000-000000000001\",\"version_id\":\"00000000-0000-4000-8000-000000000001\"},\"differences\":{\"allow_to_deny\":0,\"deny_to_allow\":0,\"unchanged_allow\":0,\"unchanged_deny\":0},\"evaluated_at\":\"x\",\"mode\":{\"kind\":\"x\",\"universe\":0},\"query_shape\":\"x\",\"risk\":{\"fingerprint\":\"x\",\"high_risk\":false,\"reasons\":[]},\"samples\":[],\"samples_truncated\":false,\"touches_sensitive_permission\":false}}");
 }
 test "generated model ApiResponse_LoginResponse roundtrip" {
     try roundtrip(models.ApiResponse_LoginResponse, "{\"data\":{\"status\":\"authenticated\"}}");
@@ -103,7 +103,7 @@ test "generated model ApiResponse_PolicyValidationDto roundtrip" {
     try roundtrip(models.ApiResponse_PolicyValidationDto, "{\"data\":{\"issues\":[],\"referenced_attributes\":[],\"referenced_permissions\":[],\"referenced_roles\":[],\"valid\":false,\"warnings\":[]}}");
 }
 test "generated model ApiResponse_PublishPolicyResultDto roundtrip" {
-    try roundtrip(models.ApiResponse_PublishPolicyResultDto, "{\"data\":{\"acknowledged\":false,\"bindings_repointed\":0,\"checksum\":\"x\",\"effect\":\"x\",\"generation\":0,\"policy_id\":\"00000000-0000-4000-8000-000000000001\",\"revision\":0,\"version_id\":\"00000000-0000-4000-8000-000000000001\",\"version_number\":0}}");
+    try roundtrip(models.ApiResponse_PublishPolicyResultDto, "{\"data\":{\"acknowledged\":false,\"bindings_repointed\":0,\"checksum\":\"c2:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"effect\":\"x\",\"generation\":0,\"policy_id\":\"00000000-0000-4000-8000-000000000001\",\"revision\":0,\"version_id\":\"00000000-0000-4000-8000-000000000001\",\"version_number\":0}}");
 }
 test "generated model ApiResponse_RelationDefinitionDto roundtrip" {
     try roundtrip(models.ApiResponse_RelationDefinitionDto, "{\"data\":{\"created_at_rfc3339\":\"x\",\"id\":\"00000000-0000-4000-8000-000000000001\",\"object_type\":\"x\",\"relation\":\"x\",\"rewrites\":[],\"subject_types\":[]}}");
@@ -324,6 +324,9 @@ test "generated model FactSpecDtoSubjectResourceAttrs roundtrip" {
 test "generated model FactSpecDtoSubjectResourceAttrsValue roundtrip" {
     try roundtrip(models.FactSpecDtoSubjectResourceAttrsValue, "{}");
 }
+test "generated model FederatedLoginRequest roundtrip" {
+    try roundtrip(models.FederatedLoginRequest, "{\"method\":\"x\",\"subject_id\":\"00000000-0000-4000-8000-000000000001\"}");
+}
 test "generated model IdentitySnapshotSummaryDto roundtrip" {
     try roundtrip(models.IdentitySnapshotSummaryDto, "{\"generation\":0}");
 }
@@ -331,7 +334,7 @@ test "generated model ImpactAcknowledgementDto roundtrip" {
     try roundtrip(models.ImpactAcknowledgementDto, "{\"binding\":{\"baseline_generation\":0,\"content_digest\":\"x\",\"evaluated\":0,\"mode\":\"x\",\"policy_id\":\"00000000-0000-4000-8000-000000000001\",\"risk_fingerprint\":\"x\",\"version_id\":\"00000000-0000-4000-8000-000000000001\"},\"expires_at\":\"x\",\"issued_at\":\"x\"}");
 }
 test "generated model ImpactBaselineDto roundtrip" {
-    try roundtrip(models.ImpactBaselineDto, "{\"checksum\":\"x\",\"generation\":0,\"revision\":0}");
+    try roundtrip(models.ImpactBaselineDto, "{\"checksum\":\"c2:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"generation\":0,\"revision\":0}");
 }
 test "generated model ImpactBindingDto roundtrip" {
     try roundtrip(models.ImpactBindingDto, "{\"baseline_generation\":0,\"content_digest\":\"x\",\"evaluated\":0,\"mode\":\"x\",\"policy_id\":\"00000000-0000-4000-8000-000000000001\",\"risk_fingerprint\":\"x\",\"version_id\":\"00000000-0000-4000-8000-000000000001\"}");
@@ -346,7 +349,7 @@ test "generated model ImpactModeDto roundtrip" {
     try roundtrip(models.ImpactModeDto, "{\"kind\":\"x\",\"universe\":0}");
 }
 test "generated model ImpactPreviewDto roundtrip" {
-    try roundtrip(models.ImpactPreviewDto, "{\"acknowledgement\":{\"binding\":{\"baseline_generation\":0,\"content_digest\":\"x\",\"evaluated\":0,\"mode\":\"x\",\"policy_id\":\"00000000-0000-4000-8000-000000000001\",\"risk_fingerprint\":\"x\",\"version_id\":\"00000000-0000-4000-8000-000000000001\"},\"expires_at\":\"x\",\"issued_at\":\"x\"},\"affected_resources\":0,\"affected_subjects\":0,\"baseline\":{\"checksum\":\"x\",\"generation\":0,\"revision\":0},\"candidate\":{\"code\":\"x\",\"content_digest\":\"x\",\"draft_version\":0,\"effect\":\"x\",\"policy_id\":\"00000000-0000-4000-8000-000000000001\",\"version_id\":\"00000000-0000-4000-8000-000000000001\"},\"differences\":{\"allow_to_deny\":0,\"deny_to_allow\":0,\"unchanged_allow\":0,\"unchanged_deny\":0},\"evaluated_at\":\"x\",\"mode\":{\"kind\":\"x\",\"universe\":0},\"query_shape\":\"x\",\"risk\":{\"fingerprint\":\"x\",\"high_risk\":false,\"reasons\":[]},\"samples\":[],\"samples_truncated\":false,\"touches_sensitive_permission\":false}");
+    try roundtrip(models.ImpactPreviewDto, "{\"acknowledgement\":{\"binding\":{\"baseline_generation\":0,\"content_digest\":\"x\",\"evaluated\":0,\"mode\":\"x\",\"policy_id\":\"00000000-0000-4000-8000-000000000001\",\"risk_fingerprint\":\"x\",\"version_id\":\"00000000-0000-4000-8000-000000000001\"},\"expires_at\":\"x\",\"issued_at\":\"x\"},\"affected_resources\":0,\"affected_subjects\":0,\"baseline\":{\"checksum\":\"c2:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"generation\":0,\"revision\":0},\"candidate\":{\"code\":\"x\",\"content_digest\":\"x\",\"draft_version\":0,\"effect\":\"x\",\"policy_id\":\"00000000-0000-4000-8000-000000000001\",\"version_id\":\"00000000-0000-4000-8000-000000000001\"},\"differences\":{\"allow_to_deny\":0,\"deny_to_allow\":0,\"unchanged_allow\":0,\"unchanged_deny\":0},\"evaluated_at\":\"x\",\"mode\":{\"kind\":\"x\",\"universe\":0},\"query_shape\":\"x\",\"risk\":{\"fingerprint\":\"x\",\"high_risk\":false,\"reasons\":[]},\"samples\":[],\"samples_truncated\":false,\"touches_sensitive_permission\":false}");
 }
 test "generated model ImpactSampleDto roundtrip" {
     try roundtrip(models.ImpactSampleDto, "{\"after\":\"x\",\"before\":\"x\",\"external_id\":null,\"permission\":\"x\",\"resource_type\":null,\"subject_id\":\"00000000-0000-4000-8000-000000000001\"}");
@@ -529,7 +532,7 @@ test "generated model PublishPolicyRequest roundtrip" {
     try roundtrip(models.PublishPolicyRequest, "{\"reauth\":{\"password\":\"x\"},\"version_id\":\"00000000-0000-4000-8000-000000000001\"}");
 }
 test "generated model PublishPolicyResultDto roundtrip" {
-    try roundtrip(models.PublishPolicyResultDto, "{\"acknowledged\":false,\"bindings_repointed\":0,\"checksum\":\"x\",\"effect\":\"x\",\"generation\":0,\"policy_id\":\"00000000-0000-4000-8000-000000000001\",\"revision\":0,\"version_id\":\"00000000-0000-4000-8000-000000000001\",\"version_number\":0}");
+    try roundtrip(models.PublishPolicyResultDto, "{\"acknowledged\":false,\"bindings_repointed\":0,\"checksum\":\"c2:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"effect\":\"x\",\"generation\":0,\"policy_id\":\"00000000-0000-4000-8000-000000000001\",\"revision\":0,\"version_id\":\"00000000-0000-4000-8000-000000000001\",\"version_number\":0}");
 }
 test "generated model ReadinessCheck roundtrip" {
     try roundtrip(models.ReadinessCheck, "{\"name\":\"x\",\"ready\":false}");

@@ -2285,6 +2285,30 @@ pub const FactSpecDtoSubjectResourceAttrs = support.Object(FactSpecDtoSubjectRes
 /// Source: #/components/schemas/FactSpecDto/properties/subject_resource_attrs/additionalProperties
 pub const FactSpecDtoSubjectResourceAttrsValue = support.Object(TypedValueDto);
 
+/// Source: #/components/schemas/FederatedLoginRequest
+pub const FederatedLoginRequest = struct {
+    /// Source: #/components/schemas/FederatedLoginRequest/properties/device_label
+    device_label: Optional([]const u8) = .absent,
+    /// Source: #/components/schemas/FederatedLoginRequest/properties/method
+    method: []const u8,
+    /// Source: #/components/schemas/FederatedLoginRequest/properties/subject_id
+    subject_id: []const u8,
+    pub fn validate(self: @This()) anyerror!void {
+        switch (self.device_label) {
+            .absent => {},
+            .null => {},
+            .value => |v| {
+                try support.validate(v);
+            },
+        }
+        try support.validate(self.method);
+        try support.validate(self.subject_id);
+    }
+    pub fn jsonStringify(self: @This(), out: anytype) !void {
+        try support.writeObject(self, out);
+    }
+};
+
 /// Source: #/components/schemas/IdentitySnapshotSummaryDto
 pub const IdentitySnapshotSummaryDto = struct {
     /// Source: #/components/schemas/IdentitySnapshotSummaryDto/properties/generated_at_rfc3339
@@ -2343,6 +2367,7 @@ pub const ImpactBaselineDto = struct {
     revision: i64,
     pub fn validate(self: @This()) anyerror!void {
         try support.validate(self.checksum);
+        if (!support.validC2Root(self.checksum)) return error.InvalidValue;
         try support.validate(self.generation);
         if (self.generation < 0) return error.InvalidValue;
         try support.validate(self.revision);
@@ -4096,6 +4121,7 @@ pub const PublishPolicyResultDto = struct {
         try support.validate(self.bindings_repointed);
         if (self.bindings_repointed < 0) return error.InvalidValue;
         try support.validate(self.checksum);
+        if (!support.validC2Root(self.checksum)) return error.InvalidValue;
         try support.validate(self.effect);
         try support.validate(self.generation);
         if (self.generation < 0) return error.InvalidValue;

@@ -47,6 +47,7 @@ pub const operations = [_]Operation{
     .{ .id = "effective_permissions", .method = "GET", .path = "/api/v1/users/{id}/effective-permissions" },
     .{ .id = "enable_user", .method = "POST", .path = "/api/v1/users/{id}/enable" },
     .{ .id = "explain", .method = "POST", .path = "/api/v1/authz/explain" },
+    .{ .id = "federated_login", .method = "POST", .path = "/api/v1/auth/federated/login" },
     .{ .id = "get_attribute", .method = "GET", .path = "/api/v1/attributes/{id}" },
     .{ .id = "get_permission", .method = "GET", .path = "/api/v1/permissions/{id}" },
     .{ .id = "get_policy", .method = "GET", .path = "/api/v1/policies/{id}" },
@@ -714,6 +715,24 @@ pub const AdminClient = struct {
             .path = path,
             .body = body,
             .read_only = true,
+            .options = args.options,
+        });
+    }
+
+    /// `POST /api/v1/auth/federated/login`
+    pub fn federatedLogin(self: Self, args: struct {
+        body: models.FederatedLoginRequest,
+        options: client_mod.CallOptions = .{},
+    }) !errors.Outcome(models.LoginResponse) {
+        const gpa = self.client.gpa;
+        const path: []const u8 = "/api/v1/auth/federated/login";
+        try args.body.validate();
+        const body = try std.json.Stringify.valueAlloc(gpa, args.body, .{});
+        defer gpa.free(body);
+        return self.client.send(models.LoginResponse, .{
+            .method = .POST,
+            .path = path,
+            .body = body,
             .options = args.options,
         });
     }
@@ -2899,6 +2918,23 @@ pub const RawAdminClient = struct {
             .path = path,
             .body = body,
             .read_only = true,
+            .options = args.options,
+        });
+    }
+
+    /// `POST /api/v1/auth/federated/login`
+    pub fn federatedLogin(self: Self, args: struct {
+        body: Json,
+        options: client_mod.CallOptions = .{},
+    }) !errors.Outcome(Json) {
+        const gpa = self.client.gpa;
+        const path: []const u8 = "/api/v1/auth/federated/login";
+        const body = try std.json.Stringify.valueAlloc(gpa, args.body, .{});
+        defer gpa.free(body);
+        return self.client.send(Json, .{
+            .method = .POST,
+            .path = path,
+            .body = body,
             .options = args.options,
         });
     }

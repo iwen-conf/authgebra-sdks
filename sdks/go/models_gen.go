@@ -6579,6 +6579,75 @@ type FactSpecDtoSubjectResourceAttrs map[string]FactSpecDtoSubjectResourceAttrsV
 // Source: #/components/schemas/FactSpecDto/properties/subject_resource_attrs/additionalProperties
 type FactSpecDtoSubjectResourceAttrsValue map[string]TypedValueDto
 
+// FederatedLoginRequest — `POST /api/v1/auth/federated/login`（ADR-30）：服务主体断言外部因子已完成。
+// Source: #/components/schemas/FederatedLoginRequest
+type FederatedLoginRequest struct {
+	// 设备标签（可选）。
+	// Source: #/components/schemas/FederatedLoginRequest/properties/device_label
+	DeviceLabel *string `json:"device_label,omitempty"`
+	// DeviceLabelField preserves absent, explicit null, and zero values; it conflicts with DeviceLabel.
+	DeviceLabelField Field[string] `json:"-"`
+	// 已完成的外部因子：`webauthn` / `wechat`。
+	// Source: #/components/schemas/FederatedLoginRequest/properties/method
+	Method string `json:"method"`
+	// 目标用户。
+	// Source: #/components/schemas/FederatedLoginRequest/properties/subject_id
+	SubjectID string `json:"subject_id"`
+}
+
+func (v FederatedLoginRequest) MarshalJSON() ([]byte, error) {
+	type plain FederatedLoginRequest
+	raw, err := marshalBody(plain(v))
+	if err != nil {
+		return nil, err
+	}
+	var fields map[string]json.RawMessage
+	if err = json.Unmarshal(raw, &fields); err != nil {
+		return nil, err
+	}
+	if err = encodeField(fields, "device_label", refreshField(v.DeviceLabelField, fieldPointerValue(v.DeviceLabel), v.DeviceLabel != nil), true, false); err != nil {
+		return nil, err
+	}
+	return marshalBody(fields)
+}
+func (v *FederatedLoginRequest) UnmarshalJSON(raw []byte) error {
+	if err := validateFederatedLoginRequestRequestJSON(raw); err != nil {
+		return err
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &fields); err != nil {
+		return err
+	}
+	if fields == nil {
+		return fmt.Errorf("FederatedLoginRequest requires an object")
+	}
+	if _, ok := fields["method"]; !ok {
+		return fmt.Errorf("method is required")
+	}
+	if raw, ok := fields["method"]; ok && isJSONNull(raw) {
+		return fmt.Errorf("method does not accept null")
+	}
+	if _, ok := fields["subject_id"]; !ok {
+		return fmt.Errorf("subject_id is required")
+	}
+	if raw, ok := fields["subject_id"]; ok && isJSONNull(raw) {
+		return fmt.Errorf("subject_id does not accept null")
+	}
+	type plain FederatedLoginRequest
+	var out plain
+	if err := json.Unmarshal(raw, &out); err != nil {
+		return err
+	}
+	out.DeviceLabelField = decodedField(fields["device_label"], fieldPointerValue(out.DeviceLabel))
+	*v = FederatedLoginRequest(out)
+	return nil
+}
+
+// Validate checks declared machine constraints without changing the payload or applying defaults.
+func (v FederatedLoginRequest) Validate() error {
+	return nil
+}
+
 // IdentitySnapshotSummaryDto — 身份快照就绪摘要。
 // Source: #/components/schemas/IdentitySnapshotSummaryDto
 type IdentitySnapshotSummaryDto struct {
@@ -6705,7 +6774,7 @@ func (v ImpactAcknowledgementDto) Validate() error {
 // ImpactBaselineDto — 影响预览的 before 基准。
 // Source: #/components/schemas/ImpactBaselineDto
 type ImpactBaselineDto struct {
-	// 逻辑 checksum。
+	// C2 snapshot commitment (`c2:` + 64 lowercase hex).
 	// Source: #/components/schemas/ImpactBaselineDto/properties/checksum
 	Checksum string `json:"checksum"`
 	// 已发布代号。
@@ -6753,6 +6822,11 @@ func (v *ImpactBaselineDto) UnmarshalJSON(raw []byte) error {
 
 // Validate checks declared machine constraints without changing the payload or applying defaults.
 func (v ImpactBaselineDto) Validate() error {
+	if ok, err := regexp.MatchString("^c2:[0-9a-f]{64}$", string(v.Checksum)); err != nil {
+		return err
+	} else if !ok {
+		return fmt.Errorf("checksum violates pattern")
+	}
 	if (v.Generation) < 0 {
 		return fmt.Errorf("generation violates minimum")
 	}
@@ -11671,7 +11745,7 @@ type PublishPolicyResultDto struct {
 	// 被改指向新版本的启用 Binding 数。
 	// Source: #/components/schemas/PublishPolicyResultDto/properties/bindings_repointed
 	BindingsRepointed int64 `json:"bindings_repointed"`
-	// 已发布快照逻辑 checksum。
+	// C2 snapshot commitment (`c2:` + 64 lowercase hex).
 	// Source: #/components/schemas/PublishPolicyResultDto/properties/checksum
 	Checksum string `json:"checksum"`
 	// 生效效果。
@@ -11769,6 +11843,11 @@ func (v *PublishPolicyResultDto) UnmarshalJSON(raw []byte) error {
 func (v PublishPolicyResultDto) Validate() error {
 	if (v.BindingsRepointed) < 0 {
 		return fmt.Errorf("bindings_repointed violates minimum")
+	}
+	if ok, err := regexp.MatchString("^c2:[0-9a-f]{64}$", string(v.Checksum)); err != nil {
+		return err
+	} else if !ok {
+		return fmt.Errorf("checksum violates pattern")
 	}
 	if (v.Generation) < 0 {
 		return fmt.Errorf("generation violates minimum")
@@ -16524,6 +16603,45 @@ func validateFactSpecDtoSubjectResourceAttrsValueRequestJSON(raw []byte) error {
 		if err := validateTypedValueDtoRequestJSON(item0); err != nil {
 			return err
 		}
+	}
+	return nil
+}
+
+func validateFederatedLoginRequestRequestJSON(raw []byte) error {
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &fields); err != nil {
+		return err
+	}
+	if fields == nil {
+		return fmt.Errorf("request object must not be null")
+	}
+	for key := range fields {
+		switch key {
+		case "device_label", "method", "subject_id":
+		default:
+			return fmt.Errorf("unknown request property")
+		}
+	}
+	if value, ok := fields["device_label"]; ok {
+		_ = value
+	}
+	if _, ok := fields["method"]; !ok {
+		return fmt.Errorf("method is required")
+	}
+	if value, ok := fields["method"]; ok {
+		if bytes.Equal(bytes.TrimSpace(value), []byte("null")) {
+			return fmt.Errorf("method does not accept null")
+		}
+		_ = value
+	}
+	if _, ok := fields["subject_id"]; !ok {
+		return fmt.Errorf("subject_id is required")
+	}
+	if value, ok := fields["subject_id"]; ok {
+		if bytes.Equal(bytes.TrimSpace(value), []byte("null")) {
+			return fmt.Errorf("subject_id does not accept null")
+		}
+		_ = value
 	}
 	return nil
 }

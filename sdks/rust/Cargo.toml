@@ -1,6 +1,6 @@
 [package]
 name = "authgebra-client"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.85"
 description = "Official Rust client for the Authgebra /api/v1 HTTP API (thin wrapper; no authorization logic)"

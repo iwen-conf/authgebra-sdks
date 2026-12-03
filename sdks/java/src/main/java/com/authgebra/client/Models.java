@@ -3606,6 +3606,43 @@ public final class Models {
         }
     }
 
+    /** {@code FederatedLoginRequest}. */
+    // Source: #/components/schemas/FederatedLoginRequest
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record FederatedLoginRequest(
+            // Source: #/components/schemas/FederatedLoginRequest/properties/device_label
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty(value = "device_label", required = false) JsonField<String> deviceLabelField,
+            // Source: #/components/schemas/FederatedLoginRequest/properties/method
+            @JsonProperty(value = "method", required = true) String method,
+            // Source: #/components/schemas/FederatedLoginRequest/properties/subject_id
+            @JsonProperty(value = "subject_id", required = true) UUID subjectId,
+            @JsonIgnore JsonField.Mode fieldsMode
+    ) {
+        public FederatedLoginRequest {
+            deviceLabelField = deviceLabelField == null ? JsonField.absent() : deviceLabelField;
+            fieldsMode = JsonField.Mode.TYPED;
+        }
+        /** Compatibility constructor; null continues to mean absent. */
+        public FederatedLoginRequest(String deviceLabel, String method, UUID subjectId) { this(JsonField.fromNullable(deviceLabel), method, subjectId, JsonField.Mode.TYPED); }
+        /** Construct explicit field states, including null and typed zero values. */
+        public static FederatedLoginRequest fromFields(JsonField<String> deviceLabelField, String method, UUID subjectId) { return new FederatedLoginRequest(deviceLabelField, method, subjectId, JsonField.Mode.TYPED); }
+        /** Compatible typed value view; inspect deviceLabelField() for presence. */
+        public String deviceLabel() { return deviceLabelField.orNull(); }
+        /** Check declared constraints without applying defaults or performing HTTP. */
+        public void validate() {
+            if (method() == null) throw new IllegalArgumentException("method is required and non-nullable");
+            if (subjectId() == null) throw new IllegalArgumentException("subject_id is required and non-nullable");
+        }
+        /** Strict request JSON decoder; shared response models remain forward-compatible. */
+        public static FederatedLoginRequest fromJson(com.fasterxml.jackson.databind.ObjectMapper mapper, JsonNode input) throws java.io.IOException {
+            if (input == null) throw new IllegalArgumentException("request JSON is required");
+            validateFederatedLoginRequestRequestJSON(input);
+            FederatedLoginRequest value = mapper.treeToValue(input, FederatedLoginRequest.class); value.validate(); return value;
+        }
+    }
+
     /** {@code IdentitySnapshotSummaryDto}. */
     // Source: #/components/schemas/IdentitySnapshotSummaryDto
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -3678,6 +3715,9 @@ public final class Models {
         /** Check declared constraints without applying defaults or performing HTTP. */
         public void validate() {
             if (checksum() == null) throw new IllegalArgumentException("checksum is required and non-nullable");
+            if (checksum() != null) {
+                if (!java.util.regex.Pattern.compile("^c2:[0-9a-f]{64}$").matcher(checksum()).matches()) throw new IllegalArgumentException("checksum violates pattern");
+            }
             if (generation() == null) throw new IllegalArgumentException("generation is required and non-nullable");
             if (generation() != null) {
                 if (generation().longValue() < 0L) throw new IllegalArgumentException("generation violates minimum");
@@ -6041,6 +6081,9 @@ public final class Models {
                 if (bindingsRepointed().longValue() < 0L) throw new IllegalArgumentException("bindings_repointed violates minimum");
             }
             if (checksum() == null) throw new IllegalArgumentException("checksum is required and non-nullable");
+            if (checksum() != null) {
+                if (!java.util.regex.Pattern.compile("^c2:[0-9a-f]{64}$").matcher(checksum()).matches()) throw new IllegalArgumentException("checksum violates pattern");
+            }
             if (effect() == null) throw new IllegalArgumentException("effect is required and non-nullable");
             if (generation() == null) throw new IllegalArgumentException("generation is required and non-nullable");
             if (generation() != null) {
@@ -7925,6 +7968,30 @@ public final class Models {
         if (entry1.isNull()) throw new IllegalArgumentException("null array item");
         if (!entry1.isTextual()) throw new IllegalArgumentException("request scalar type mismatch");
         }
+        }
+        }
+    }
+    private static void validateFederatedLoginRequestRequestJSON(JsonNode input) {
+        if (!input.isObject()) throw new IllegalArgumentException("request object expected");
+        for (var keys0 = input.fieldNames(); keys0.hasNext();) {
+            if (!java.util.Set.of("device_label","method","subject_id").contains(keys0.next())) throw new IllegalArgumentException("unknown request property"); }
+        if (input.get("device_label") != null) {
+        if (!input.get("device_label").isNull()) {
+        if (!input.get("device_label").isTextual()) throw new IllegalArgumentException("request scalar type mismatch");
+        }
+        }
+        if (!input.has("method")) throw new IllegalArgumentException("method is required");
+        if (input.get("method") != null) {
+        if (input.get("method").isNull()) throw new IllegalArgumentException("method does not accept null");
+        if (!input.get("method").isNull()) {
+        if (!input.get("method").isTextual()) throw new IllegalArgumentException("request scalar type mismatch");
+        }
+        }
+        if (!input.has("subject_id")) throw new IllegalArgumentException("subject_id is required");
+        if (input.get("subject_id") != null) {
+        if (input.get("subject_id").isNull()) throw new IllegalArgumentException("subject_id does not accept null");
+        if (!input.get("subject_id").isNull()) {
+        if (!input.get("subject_id").isTextual()) throw new IllegalArgumentException("request scalar type mismatch");
         }
         }
     }

@@ -232,6 +232,8 @@ def test_each_named_object_can_decode_and_serialize_its_schema() -> None:
         if kind == "array":
             return [sample(schema["items"]) for _ in range(max(schema.get("minItems", 0), 1))]
         if kind == "string":
+            if schema.get("pattern") == "^c2:[0-9a-f]{64}$":
+                return "c2:" + "a" * 64
             return "550e8400-e29b-41d4-a716-446655440000" if schema.get("format") == "uuid" else "example"
         if kind in ("integer", "number"):
             return max(schema.get("minimum", 0), 0)
@@ -308,3 +310,16 @@ def test_exact_set_server_size_and_duplicate_constraints(field: str) -> None:
         request_body(body(values))
     with pytest.raises(ValueError, match="duplicate"):
         request_body(body([values[0], values[0]]))
+
+
+def test_impact_baseline_from_json_rejects_non_c2_checksum() -> None:
+    hex64 = "a" * 64
+    for checksum in ("", hex64, f"v2:{hex64}", f"c2:{hex64.upper()}", f"c2:{hex64[:63]}"):
+        with pytest.raises(ValueError, match="pattern"):
+            api_models.ImpactBaselineDto.from_json(
+                {"checksum": checksum, "generation": 0, "revision": 0},
+            )
+    parsed = api_models.ImpactBaselineDto.from_json(
+        {"checksum": f"c2:{hex64}", "generation": 0, "revision": 0},
+    )
+    assert parsed.checksum == f"c2:{hex64}"

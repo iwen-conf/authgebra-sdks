@@ -388,3 +388,41 @@ test "success preserves Idempotency-Replayed metadata" {
         try std.testing.expect(@field(out.ok().?.*, "replayed"));
     }
 }
+
+const c2_hex64 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+const c2_canonical = "c2:" ++ c2_hex64;
+const c2_policy = "00000000-0000-4000-8000-000000000001";
+
+fn impactPreviewHttp(comptime checksum: []const u8) []const u8 {
+    return http("200 OK", "", "{\"data\":{\"acknowledgement\":{\"binding\":{\"baseline_generation\":0,\"content_digest\":\"example\",\"evaluated\":0,\"mode\":\"example\",\"policy_id\":\"00000000-0000-4000-8000-000000000001\",\"risk_fingerprint\":\"example\",\"version_id\":\"00000000-0000-4000-8000-000000000001\"},\"expires_at\":\"example\",\"issued_at\":\"example\"},\"affected_resources\":0,\"affected_subjects\":0,\"baseline\":{\"checksum\":\"" ++ checksum ++ "\",\"generation\":0,\"revision\":0},\"candidate\":{\"code\":\"example\",\"content_digest\":\"example\",\"draft_version\":0,\"effect\":\"example\",\"policy_id\":\"00000000-0000-4000-8000-000000000001\",\"version_id\":\"00000000-0000-4000-8000-000000000001\"},\"differences\":{\"allow_to_deny\":0,\"deny_to_allow\":0,\"unchanged_allow\":0,\"unchanged_deny\":0},\"evaluated_at\":\"example\",\"mode\":{\"kind\":\"example\",\"universe\":0},\"query_shape\":\"example\",\"risk\":{\"fingerprint\":\"example\",\"high_risk\":false,\"reasons\":[]},\"samples\":[],\"samples_truncated\":false,\"touches_sensitive_permission\":false},\"meta\":{\"authz_revision\":0,\"snapshot_generation\":0}}");
+}
+
+test "impact preview HTTP rejects non-C2 checksum" {
+    const gpa = std.testing.allocator;
+    const cases = [_][]const u8{
+        impactPreviewHttp(""),
+        impactPreviewHttp(c2_hex64),
+        impactPreviewHttp("v2:" ++ c2_hex64),
+        impactPreviewHttp("c2:" ++ "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"),
+        impactPreviewHttp("c2:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"),
+    };
+    for (cases) |body| {
+        const steps = [_]mock.Step{.{ .respond = body }};
+        const env = try Env.start(gpa, &steps, defaults);
+        defer env.stop(gpa);
+        var out = try sdk.AdminClient.init(&env.client).impactPreview(.{ .id = c2_policy });
+        defer out.deinit();
+        try std.testing.expectEqual(errors.ProtocolKind.malformed_success_body, out.result.protocol_error.kind);
+    }
+}
+
+test "impact preview HTTP accepts canonical C2 checksum" {
+    const gpa = std.testing.allocator;
+    const steps = [_]mock.Step{.{ .respond = impactPreviewHttp(c2_canonical) }};
+    const env = try Env.start(gpa, &steps, defaults);
+    defer env.stop(gpa);
+    var out = try sdk.AdminClient.init(&env.client).impactPreview(.{ .id = c2_policy });
+    defer out.deinit();
+    try std.testing.expect(out.isOk());
+    try std.testing.expectEqualStrings(c2_canonical, out.ok().?.data.baseline.checksum);
+}

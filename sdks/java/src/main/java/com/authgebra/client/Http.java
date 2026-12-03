@@ -139,8 +139,24 @@ final class Http {
             throw malformedSuccess(env.status(), env.requestId(), null);
         }
         try {
-            return mapper.readerFor(type).readValue(node);
+            T data = mapper.readerFor(type).readValue(node);
+            validatePublishedC2Root(data, env);
+            return data;
         } catch (IOException e) {
+            throw malformedSuccess(env.status(), env.requestId(), e);
+        }
+    }
+
+    private static void validatePublishedC2Root(Object data, Envelope env) {
+        try {
+            if (data instanceof Models.ImpactPreviewDto dto) {
+                dto.validate();
+            } else if (data instanceof Models.PublishPolicyResultDto dto) {
+                dto.validate();
+            } else if (data instanceof Models.ImpactBaselineDto dto) {
+                dto.validate();
+            }
+        } catch (IllegalArgumentException e) {
             throw malformedSuccess(env.status(), env.requestId(), e);
         }
     }

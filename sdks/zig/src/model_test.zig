@@ -172,6 +172,22 @@ test "IAM code bounds and UUID value uniqueness are exact" {
     try std.testing.expect(support.uniqueUuids(&.{ "abcdefab-1234-4123-8123-123456789abc", "ABCDEFAB-1234-4123-8123-123456789ABC" }));
 }
 
+test "C2 root encoding is exact" {
+    const hex64 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+    try std.testing.expectEqual(@as(usize, 64), hex64.len);
+    try std.testing.expect(support.validC2Root("c2:" ++ hex64));
+    for ([_][]const u8{
+        "",
+        hex64,
+        "v2:" ++ hex64,
+        "C2:" ++ hex64,
+        "c2:" ++ "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "c2:" ++ hex64[0..63],
+        "c2:" ++ hex64 ++ "a",
+        "c2:" ++ "g" ++ hex64[1..],
+    }) |root| try std.testing.expect(!support.validC2Root(root));
+}
+
 test "IAM generated models enforce source input bounds" {
     for ([_][]const u8{ "A", "a\n", "a b" }) |code| {
         const role: models.CreateRoleRequest = .{ .code = code, .name = "role" };

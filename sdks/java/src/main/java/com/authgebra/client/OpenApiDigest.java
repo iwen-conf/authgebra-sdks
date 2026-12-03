@@ -6,7 +6,7 @@ import java.util.List;
 /** Identity of the contract this SDK build was generated from. */
 public final class OpenApiDigest {
     /** SHA-256 of {@code sdks/contracts/openapi.json}. */
-    public static final String SHA256 = "907bd9616dba9993c479cf551bc1e69ac046776b72dd58f5af1138be10c34c25";
+    public static final String SHA256 = "069a98555159235009c2c99b864ad265522599df82296d7b07c656ca439a5b28";
     /** Every operationId covered by {@link AdminClient}. */
     public static final List<String> OPERATION_IDS = List.of(
             "list_attributes",
@@ -18,6 +18,7 @@ public final class OpenApiDigest {
             "list_audit_events",
             "audit_stats",
             "change_password",
+            "federated_login",
             "login",
             "logout",
             "logout_all",

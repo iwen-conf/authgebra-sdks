@@ -55,5 +55,5 @@ def test_generated_code_is_in_sync_with_the_contract_and_digest() -> None:
 
 
 def test_public_surface() -> None:
-    assert authgebra.__version__ == "0.1.0"
+    assert authgebra.__version__ == "0.2.0"
     assert authgebra.SPEC_SHA256 == SPEC_SHA256

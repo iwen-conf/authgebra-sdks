@@ -179,6 +179,20 @@ class AuthApi:
         )
         return typed_result(_sdk_result, models.ChangePasswordResponse, '#/components/schemas/ApiResponse_AuthOkDto/properties/data')
 
+    def federated_login(self, *, body: models.FederatedLoginRequest | Mapping[str, object], request_id: str | None = None, traceparent: str | None = None) -> models.FederatedLoginResponse:
+        """federated login
+
+        ``POST /api/v1/auth/federated/login``
+        """
+        _sdk_result = self._c.request(
+            "POST",
+            "/api/v1/auth/federated/login",
+            json=request_body(body),
+            request_id=request_id,
+            traceparent=traceparent,
+        )
+        return typed_result(_sdk_result, models.FederatedLoginResponse, '#/components/schemas/ApiResponse_LoginResponse/properties/data')
+
     def list_sessions(self, *, request_id: str | None = None, traceparent: str | None = None) -> models.ListSessionsResponse:
         """list sessions
 

@@ -9,7 +9,7 @@ use crate::config::CallOptions;
 use crate::error::Result;
 
 /// sha256 of the OpenAPI document this file was generated from.
-pub const OPENAPI_SHA256: &str = "907bd9616dba9993c479cf551bc1e69ac046776b72dd58f5af1138be10c34c25";
+pub const OPENAPI_SHA256: &str = "069a98555159235009c2c99b864ad265522599df82296d7b07c656ca439a5b28";
 
 /// `(operationId, method, path)` for every generated operation.
 pub const OPERATIONS: &[(&str, &str, &str)] = &[
@@ -72,6 +72,7 @@ pub const OPERATIONS: &[(&str, &str, &str)] = &[
     ),
     ("enable_user", "POST", "/api/v1/users/{id}/enable"),
     ("explain", "POST", "/api/v1/authz/explain"),
+    ("federated_login", "POST", "/api/v1/auth/federated/login"),
     ("get_attribute", "GET", "/api/v1/attributes/{id}"),
     ("get_permission", "GET", "/api/v1/permissions/{id}"),
     ("get_policy", "GET", "/api/v1/policies/{id}"),
@@ -528,6 +529,16 @@ pub struct ExplainArgs {
 
 /// Result for `explain`.
 pub type ExplainResult = Response<models::ExplainResponse>;
+
+/// Arguments for `federated_login`.
+#[derive(Debug, Clone)]
+pub struct FederatedLoginArgs {
+    /// Request body.
+    pub body: models::FederatedLoginRequest,
+}
+
+/// Result for `federated_login`.
+pub type FederatedLoginResult = Response<models::LoginResponse>;
 
 /// Arguments for `get_attribute`.
 #[derive(Debug, Clone, Default)]
@@ -1940,6 +1951,29 @@ impl AdminClient {
             ],
         )
         .class(RetryClass::Read);
+        call = call.json(&args.body)?;
+        self.client.execute(call, opts).await
+    }
+
+    /// federated_login
+    ///
+    /// `POST /api/v1/auth/federated/login`
+    pub async fn federated_login(
+        &self,
+        args: FederatedLoginArgs,
+        opts: &CallOptions,
+    ) -> Result<FederatedLoginResult> {
+        let mut call = Call::new(
+            Method::POST,
+            vec![
+                "api".to_owned(),
+                "v1".to_owned(),
+                "auth".to_owned(),
+                "federated".to_owned(),
+                "login".to_owned(),
+            ],
+        )
+        .class(RetryClass::Write);
         call = call.json(&args.body)?;
         self.client.execute(call, opts).await
     }

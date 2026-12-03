@@ -146,6 +146,18 @@ pub fn validIamCode(value: []const u8) bool {
     return true;
 }
 
+/// Exact language of ^c2:[0-9a-f]{64}$; 3-byte prefix plus 64 lowercase hex digits.
+pub fn validC2Root(value: []const u8) bool {
+    if (value.len != 67) return false;
+    if (!std.mem.eql(u8, value[0..3], "c2:")) return false;
+    for (value[3..]) |char| {
+        const digit = char >= '0' and char <= '9';
+        const hex = char >= 'a' and char <= 'f';
+        if (!digit and !hex) return false;
+    }
+    return true;
+}
+
 /// JSON Schema string equality is byte/value equality, not UUID normalization.
 pub fn uniqueUuids(values: []const []const u8) bool {
     for (values, 0..) |left, i| {

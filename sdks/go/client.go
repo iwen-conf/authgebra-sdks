@@ -424,6 +424,9 @@ func call[T any](ctx context.Context, c *Client, op opSpec, a callArgs, opts []C
 		if err := json.Unmarshal(raw.body, &res.Data); err != nil {
 			return nil, protoErr(ProtocolMalformedSuccessBody, err)
 		}
+		if err := validatePublishedC2Root(res.Data); err != nil {
+			return nil, protoErr(ProtocolMalformedSuccessBody, err)
+		}
 		return res, nil
 	}
 	var env struct {
@@ -440,6 +443,33 @@ func call[T any](ctx context.Context, c *Client, op opSpec, a callArgs, opts []C
 	if err := json.Unmarshal(env.Data, &res.Data); err != nil {
 		return nil, protoErr(ProtocolMalformedSuccessBody, err)
 	}
+	if err := validatePublishedC2Root(res.Data); err != nil {
+		return nil, protoErr(ProtocolMalformedSuccessBody, err)
+	}
 	res.Meta, res.Page = env.Meta, env.Page
 	return res, nil
+}
+
+func validatePublishedC2Root[T any](data T) error {
+	switch v := any(data).(type) {
+	case ImpactPreviewDto:
+		return v.Validate()
+	case *ImpactPreviewDto:
+		if v != nil {
+			return v.Validate()
+		}
+	case PublishPolicyResultDto:
+		return v.Validate()
+	case *PublishPolicyResultDto:
+		if v != nil {
+			return v.Validate()
+		}
+	case ImpactBaselineDto:
+		return v.Validate()
+	case *ImpactBaselineDto:
+		if v != nil {
+			return v.Validate()
+		}
+	}
+	return nil
 }

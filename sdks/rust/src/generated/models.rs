@@ -3171,6 +3171,33 @@ impl FactSpecDto {
     }
 }
 
+/// `POST /api/v1/auth/federated/login`（ADR-30）：服务主体断言外部因子已完成。
+/// Source: #/components/schemas/FederatedLoginRequest
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct FederatedLoginRequest {
+    /// 设备标签（可选）。
+    /// Source: #/components/schemas/FederatedLoginRequest/properties/device_label
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_helpers::double_option"
+    )]
+    pub device_label: Option<Option<String>>,
+    /// 已完成的外部因子：`webauthn` / `wechat`。
+    /// Source: #/components/schemas/FederatedLoginRequest/properties/method
+    pub method: String,
+    /// 目标用户。
+    /// Source: #/components/schemas/FederatedLoginRequest/properties/subject_id
+    pub subject_id: String,
+}
+
+impl FederatedLoginRequest {
+    pub fn validate(&self) -> Result<(), String> {
+        Ok(())
+    }
+}
+
 /// 身份快照就绪摘要。
 /// Source: #/components/schemas/IdentitySnapshotSummaryDto
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -3231,8 +3258,9 @@ impl ImpactAcknowledgementDto {
 /// Source: #/components/schemas/ImpactBaselineDto
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ImpactBaselineDto {
-    /// 逻辑 checksum。
+    /// C2 snapshot commitment (`c2:` + 64 lowercase hex).
     /// Source: #/components/schemas/ImpactBaselineDto/properties/checksum
+    #[serde(deserialize_with = "crate::serde_helpers::deserialize_c2_root")]
     pub checksum: String,
     /// 已发布代号。
     /// Source: #/components/schemas/ImpactBaselineDto/properties/generation
@@ -3244,6 +3272,12 @@ pub struct ImpactBaselineDto {
 
 impl ImpactBaselineDto {
     pub fn validate(&self) -> Result<(), String> {
+        {
+            let value = &self.checksum;
+            if !crate::serde_helpers::c2_root_is_valid(value) {
+                return Err("ImpactBaselineDtoChecksum: pattern".to_owned());
+            }
+        }
         {
             let value = &self.generation;
             if *value < 0 {
@@ -5645,8 +5679,9 @@ pub struct PublishPolicyResultDto {
     /// 被改指向新版本的启用 Binding 数。
     /// Source: #/components/schemas/PublishPolicyResultDto/properties/bindings_repointed
     pub bindings_repointed: i64,
-    /// 已发布快照逻辑 checksum。
+    /// C2 snapshot commitment (`c2:` + 64 lowercase hex).
     /// Source: #/components/schemas/PublishPolicyResultDto/properties/checksum
+    #[serde(deserialize_with = "crate::serde_helpers::deserialize_c2_root")]
     pub checksum: String,
     /// 生效效果。
     /// Source: #/components/schemas/PublishPolicyResultDto/properties/effect
@@ -5674,6 +5709,12 @@ impl PublishPolicyResultDto {
             let value = &self.bindings_repointed;
             if *value < 0 {
                 return Err("PublishPolicyResultDtoBindingsRepointed: minimum".to_owned());
+            }
+        }
+        {
+            let value = &self.checksum;
+            if !crate::serde_helpers::c2_root_is_valid(value) {
+                return Err("PublishPolicyResultDtoChecksum: pattern".to_owned());
             }
         }
         {

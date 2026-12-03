@@ -504,3 +504,105 @@ async fn generated_paged_responses_require_page_metadata() {
         );
     }
 }
+
+const C2_HEX64: &str = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+const C2_CANONICAL: &str = "c2:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+const C2_POLICY: &str = "00000000-0000-4000-8000-000000000001";
+
+fn impact_preview_envelope(checksum: &str) -> Value {
+    json!({
+        "data": {
+            "acknowledgement": {
+                "binding": {
+                    "baseline_generation": 0,
+                    "content_digest": "example",
+                    "evaluated": 0,
+                    "mode": "example",
+                    "policy_id": C2_POLICY,
+                    "risk_fingerprint": "example",
+                    "version_id": C2_POLICY
+                },
+                "expires_at": "example",
+                "issued_at": "example"
+            },
+            "affected_resources": 0,
+            "affected_subjects": 0,
+            "baseline": {"checksum": checksum, "generation": 0, "revision": 0},
+            "candidate": {
+                "code": "example",
+                "content_digest": "example",
+                "draft_version": 0,
+                "effect": "example",
+                "policy_id": C2_POLICY,
+                "version_id": C2_POLICY
+            },
+            "differences": {
+                "allow_to_deny": 0,
+                "deny_to_allow": 0,
+                "unchanged_allow": 0,
+                "unchanged_deny": 0
+            },
+            "evaluated_at": "example",
+            "mode": {"kind": "example", "sample_size": 0, "stride": 0, "universe": 0},
+            "query_shape": "example",
+            "risk": {"fingerprint": "example", "high_risk": false, "reasons": []},
+            "samples": [],
+            "samples_truncated": false,
+            "touches_sensitive_permission": false
+        },
+        "meta": {"authz_revision": 0, "snapshot_generation": 0}
+    })
+}
+
+#[tokio::test]
+async fn impact_preview_http_rejects_non_c2_checksum() {
+    use authgebra_client::generated::admin::ImpactPreviewArgs;
+    let uppercase = format!("c2:{}", C2_HEX64.to_ascii_uppercase());
+    let truncated = format!("c2:{}", &C2_HEX64[..63]);
+    for checksum in [
+        "",
+        C2_HEX64,
+        "v2:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        &uppercase,
+        &truncated,
+    ] {
+        let mock = Mock::start(Script::json(200, &impact_preview_envelope(checksum))).await;
+        let err = common::client(&mock.url)
+            .admin()
+            .impact_preview(
+                ImpactPreviewArgs {
+                    id: C2_POLICY.into(),
+                },
+                &CallOptions::new(),
+            )
+            .await
+            .unwrap_err();
+        match err {
+            Error::Protocol(protocol) => {
+                assert_eq!(
+                    protocol.kind,
+                    ProtocolKind::MalformedSuccessBody,
+                    "checksum {checksum}"
+                );
+            }
+            other => panic!("checksum {checksum}: expected protocol error, got {other:?}"),
+        }
+    }
+}
+
+#[tokio::test]
+async fn impact_preview_http_accepts_canonical_c2_checksum() {
+    use authgebra_client::generated::admin::ImpactPreviewArgs;
+    let mock = Mock::start(Script::json(200, &impact_preview_envelope(C2_CANONICAL))).await;
+    let result = common::client(&mock.url)
+        .admin()
+        .impact_preview(
+            ImpactPreviewArgs {
+                id: C2_POLICY.into(),
+            },
+            &CallOptions::new(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(result.data.baseline.checksum, C2_CANONICAL);
+}
