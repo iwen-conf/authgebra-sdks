@@ -1,0 +1,42 @@
+{
+  "name": "@authgebra/sdk",
+  "version": "0.2.0",
+  "description": "Official TypeScript / Node.js 20+ Fetch-native SDK for the Authgebra /api/v1 HTTP API",
+  "license": "UNLICENSED",
+  "author": "Banyan Studio (iwen-conf)",
+  "homepage": "https://authgebra.iluwen.cn",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/iwen-conf/authgebra-sdks.git",
+    "directory": "sdks/typescript"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  },
+  "scripts": {
+    "generate": "python3 tools/generate.py",
+    "generate:check": "python3 tools/generate.py --check",
+    "build": "node tools/run-tsc.mjs -p tsconfig.json",
+    "typecheck": "node tools/run-tsc.mjs -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/*.test.mjs"
+  }
+}

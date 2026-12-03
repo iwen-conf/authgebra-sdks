@@ -1,6 +1,6 @@
 # Authgebra SDKs
 
-Official Go, Python, Java, Rust and Zig clients for the Authgebra `/api/v1` API.
+Official Go, TypeScript, Python, Java, Rust and Zig clients for the Authgebra `/api/v1` API.
 The SDKs call the server; they do not implement authorization evaluation.
 
 Version **0.2.0**. [Downloads](https://github.com/iwen-conf/authgebra-sdks/releases/tag/v0.2.0)
@@ -14,6 +14,7 @@ The Authgebra server and internal Git history are not included in this repositor
 | Language | Source and examples | Minimum |
 |---|---|---|
 | Go | [sdks/go](sdks/go) | Go 1.22 |
+| TypeScript | [sdks/typescript](sdks/typescript) | Node.js 20+ |
 | Python | [sdks/python](sdks/python) | Python 3.10 |
 | Java | [sdks/java](sdks/java) | Java 17 |
 | Rust | [sdks/rust](sdks/rust) | Rust 1.85 |

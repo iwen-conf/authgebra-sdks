@@ -1,6 +1,8 @@
 # SDK 状态与验证边界
 
-**2026-11-06 C# 撤回**：当前支持 Go、Python、Java、Rust、Zig。C# 源码、生成链与分发入口已按用户要求移除；下方六端数据仅保留为撤回前的历史验收记录。
+**2026-12-03 新增官方 TypeScript SDK（六语言对齐）**：当前官方支持 **6 种语言**：**Go、TypeScript、Rust、Python、Java、Zig**。新增 `sdks/typescript/`（`@authgebra/sdk` `0.2.0`，Node.js 20+ 原生 `fetch`，零运行时依赖，ESM + `.d.ts`，`strict` + `noUncheckedIndexedAccess`），覆盖 102/102 OpenAPI `operationId`、207 个 schema、`AuthgebraClient` / `AuthgebraApiError` / `AuthgebraTransportError` / `AuthgebraProtocolError` / `AuthgebraPaginationError`、C2 校验与 `metaRaw` 无损 64 位计数；通过 `tsc --noEmit` 与 `node --test`（35/35：102/102 契约对齐 + 25/25 跨语言共享夹具 + 本地 HTTP 行为测试），当前状态 **`CONTRACT_TESTED`**（真库 live 联调尚未执行）。
+
+**2026-11-06 C# 撤回**：C# 源码、生成链与分发入口已按用户要求移除；下方 2026-11-04 历史六端数据（含撤回前的 C#）仅保留为历史验收记录。
 
 **2026-11-06 SDK 0.1.0 发布渠道**：用户批准 SDK 公开、保留专有商业许可，服务端继续私有。
 公开 SDK 仓库与安装说明见 [DISTRIBUTION.md](DISTRIBUTION.md)。GitHub 制品和各中央 registry 分开验收；
